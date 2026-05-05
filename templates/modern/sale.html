@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sale | Minimal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'modern/css/style.css' %}">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="{% url 'core:home' %}" class="logo">minimal.</a>
+            
+            <ul class="nav-links">
+                <li><a href="{% url 'core:home' %}">Shop</a></li>
+                <li><a href="{% url 'products:sales' %}" style="color: #ff4757;">Sale</a></li>
+                <li><a href="{% url 'blog:blog_list' %}">Blog</a></li>
+                <li><a href="{% url 'customer_service:faq' %}">FAQ</a></li>
+                <li><a href="{% url 'core:about' %}">About</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="{% url 'accounts:wishlist' %}" title="Wishlist">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                </a>
+                <a href="{% url 'accounts:profile' %}" title="Profile">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </a>
+                <div class="cart-icon" id="cart-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count">{{ cart.items.count }}</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section style="padding: 80px 0; background: #fff5f5; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 3.5rem; color: #ff4757;">Summer Sale.</h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary);">Enjoy up to 50% off on selected items. Limited time only.</p>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products-section" style="padding: 80px 0;">
+        <div class="container">
+            <div class="product-grid">
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-tag">-20%</span>
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000&auto=format&fit=crop" alt="Minimalist Watch">
+                    </div>
+                    <div class="product-info">
+                        <h3>Chronos Series 01</h3>
+                        <p class="product-price"><span class="old-price">$249.00</span> $199.00</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-tag">-50%</span>
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1000&auto=format&fit=crop" alt="Red Sneakers">
+                    </div>
+                    <div class="product-info">
+                        <h3>Sport Luxe Sneakers</h3>
+                        <p class="product-price"><span class="old-price">$160.00</span> $80.00</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="sale-tag">-15%</span>
+                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?q=80&w=1000&auto=format&fit=crop" alt="Mechanical Keyboard">
+                    </div>
+                    <div class="product-info">
+                        <h3>Tactile Pro Keyboard</h3>
+                        <p class="product-price"><span class="old-price">$189.00</span> $159.00</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Minimal Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'modern/js/script.js' %}"></script>
+</body>
+</html>

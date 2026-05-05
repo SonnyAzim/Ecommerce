@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 13px; color: #222; }
+        .invoice-box { max-width: 700px; margin: auto; padding: 24px; border: 1px solid #eee; border-radius: 10px; background: #fff; }
+        h1 { font-size: 2rem; color: #a4508b; margin-bottom: 0.5em; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em; }
+        .logo { font-size: 1.3rem; font-weight: bold; color: #5f0a87; }
+        .company-info { font-size: 0.98em; color: #888; }
+        .info { text-align: right; }
+        .section { margin-bottom: 1.2em; }
+        .section-title { font-weight: bold; color: #5f0a87; margin-bottom: 0.3em; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 1em; }
+        th, td { border: 1px solid #eee; padding: 8px; text-align: left; }
+        th { background: #f3e6f5; color: #5f0a87; }
+        .total, .grand-total { font-weight: bold; color: #a4508b; }
+        .grand-total { font-size: 1.1em; border-top: 2px solid #a4508b; }
+        .footer { margin-top: 2em; font-size: 0.95em; color: #888; text-align: center; }
+        .stamp { font-size: 1.2em; font-weight: bold; color: #fff; background: #28a745; padding: 0.3em 1.2em; border-radius: 8px; float: right; margin-top: -2.5em; margin-right: 0.5em; }
+        .stamp.unpaid { background: #dc3545; }
+        .variant { font-size: 0.95em; color: #555; }
+    </style>
+</head>
+<body>
+<div class="invoice-box">
+    <div class="header">
+        <div>
+            <div class="logo">Ecommerce</div>
+            <div class="company-info">
+                123 Main Street, City, Country<br>
+                support@example.com | +1 234 567 890
+            </div>
+        </div>
+        <div class="info">
+            <div>Invoice #: {{ order.id }}</div>
+            <div>Date: {{ order.created_at|date:"Y-m-d" }}</div>
+            <div>Status: {{ order.status|capfirst }}</div>
+            <div>Payment: {{ order.payment_method|default:"-" }}</div>
+        </div>
+    </div>
+    <h1>Invoice</h1>
+    {% if order.status == 'paid' or order.status == 'delivered' %}
+        <div class="stamp">PAID</div>
+    {% else %}
+        <div class="stamp unpaid">UNPAID</div>
+    {% endif %}
+    <div class="section">
+        <div class="section-title">Billed To:</div>
+        <div>{{ user.get_full_name|default:user.username }}</div>
+        <div>{{ order.billing_address }}</div>
+    </div>
+    <div class="section">
+        <div class="section-title">Shipped To:</div>
+        <div>{{ order.shipping_address }}</div>
+    </div>
+    <div class="section">
+        <div class="section-title">Order Details:</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Variant</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for item in order.items.all %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td class="variant">
+                        {% if item.variant %}
+                            {{ item.variant.color|title }} {{ item.variant.size }}
+                        {% else %}-{% endif %}
+                    </td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ item.price|floatformat:2 }}</td>
+                    <td>${{ item.price|floatformat:2|add:item.quantity|floatformat:2 }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <div class="total">Subtotal: ${{ order.subtotal|default:order.total|floatformat:2 }}</div>
+        <div class="total">Tax: ${{ order.tax|default:"0.00" }}</div>
+        <div class="total">Shipping: ${{ order.shipping|default:"0.00" }}</div>
+        <div class="grand-total">Grand Total: ${{ order.total|floatformat:2 }}</div>
+    </div>
+    <div class="footer">
+        Thank you for shopping with us!<br>
+        Returns accepted within 30 days. For help, contact support@example.com
+    </div>
+</div>
+</body>
+</html> 

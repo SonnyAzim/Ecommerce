@@ -1,0 +1,15 @@
+/* Custom brand colors and dashboard enhancements */
+.btn-primary {
+  background-color: #4f8cff;
+  border-color: #4f8cff;
+}
+.dashboard-card, .card.bg-light {
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+}
+.nav-pills .nav-link.active {
+  background-color: #4f8cff;
+  color: #fff;
+}
+.dashboard-card .card-title {
+  color: #4f8cff;
+} 

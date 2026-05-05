@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}FAQ | Minimal{% endblock %}
+
+{% block content %}
+    <header style="padding: 100px 0 60px; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 4rem;">FAQ.</h1>
+            <p style="color: var(--text-secondary); font-size: 1.2rem;">Common questions about our products and service.</p>
+        </div>
+    </header>
+
+    <section style="padding-bottom: 100px;">
+        <div class="container">
+            <div style="max-width: 700px; margin: 0 auto;">
+                {% for item in faqs %}
+                <div style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color);">
+                    <div class="faq-question" style="padding: 1.5rem 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 500;">
+                        {{ item.question }}
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; color: var(--text-secondary); line-height: 1.8;">
+                        <p style="padding-bottom: 1.5rem;">{{ item.answer }}</p>
+                    </div>
+                </div>
+                {% empty %}
+                <p style="text-align: center; color: var(--text-secondary);">No questions found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

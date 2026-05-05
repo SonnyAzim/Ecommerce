@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact | Minimal{% endblock %}
+
+{% block content %}
+    <header style="padding: 100px 0 60px; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 4rem;">Say Hello.</h1>
+            <p style="color: var(--text-secondary); font-size: 1.2rem;">We're here to help with anything you need.</p>
+        </div>
+    </header>
+
+    <section style="padding-bottom: 100px;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; max-width: 1000px; margin: 0 auto;">
+                <div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 2rem;">Get in Touch</h3>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; font-size: 0.8rem; margin-bottom: 0.5rem;">Name</label>
+                            <input type="text" name="name" required style="width: 100%; padding: 1rem; border: 1px solid var(--border-color); border-radius: 4px; font-family: inherit;">
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; font-size: 0.8rem; margin-bottom: 0.5rem;">Email</label>
+                            <input type="email" name="email" required style="width: 100%; padding: 1rem; border: 1px solid var(--border-color); border-radius: 4px; font-family: inherit;">
+                        </div>
+                        <div style="margin-bottom: 2rem;">
+                            <label style="display: block; font-size: 0.8rem; margin-bottom: 0.5rem;">Message</label>
+                            <textarea name="message" rows="5" required style="width: 100%; padding: 1rem; border: 1px solid var(--border-color); border-radius: 4px; font-family: inherit; resize: vertical;"></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%; padding: 1.2rem;">Send Message</button>
+                    </form>
+                </div>
+                <div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 2rem;">Contact Info</h3>
+                    <div style="margin-bottom: 3rem;">
+                        <p style="font-weight: 700; margin-bottom: 0.5rem;">Address</p>
+                        <p style="color: var(--text-secondary); line-height: 1.6;">123 Design District<br>Stockholm, SE 114 25<br>Sweden</p>
+                    </div>
+                    <div style="margin-bottom: 3rem;">
+                        <p style="font-weight: 700; margin-bottom: 0.5rem;">Email</p>
+                        <p style="color: var(--text-secondary);">hello@minimal.store</p>
+                    </div>
+                    <div>
+                        <p style="font-weight: 700; margin-bottom: 0.5rem;">Social</p>
+                        <p style="color: var(--text-secondary);">Instagram / Pinterest / Twitter</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Your Addresses{% endblock %}
+{% block content %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Your Addresses</h2>
+        <a href="{% url 'checkout:add_address' %}" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Add Address</a>
+      </div>
+      <div class="row g-4">
+        {% for address in addresses %}
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 shadow-sm border-0 address-card">
+            <div class="card-body">
+              <h5 class="card-title mb-2"><i class="bi bi-geo-alt text-primary"></i> {{ address.name }}</h5>
+              <div class="mb-2">
+                {{ address.address_line1 }}<br>
+                {% if address.address_line2 %}{{ address.address_line2 }}<br>{% endif %}
+                {{ address.city }}, {{ address.state }} {{ address.postal_code }}<br>
+                {{ address.country }}<br>
+                <span class="text-muted small">Phone: {{ address.phone }}</span>
+              </div>
+              {% if address.is_default_shipping %}<span class="badge bg-success me-1">Default Shipping</span>{% endif %}
+              {% if address.is_default_billing %}<span class="badge bg-info">Default Billing</span>{% endif %}
+            </div>
+            <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center">
+              <a href="{% url 'checkout:edit_address' address.id %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-pencil"></i> Edit</a>
+              <a href="{% url 'checkout:delete_address' address.id %}" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i> Delete</a>
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted">No addresses found.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

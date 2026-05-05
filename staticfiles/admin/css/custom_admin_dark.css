@@ -1,0 +1,110 @@
+:root, html[data-theme="dark"] {
+    --body-bg: #181a1b !important;
+    --body-fg: #e0e6ed !important;
+    --darkened-bg: #232526 !important;
+    --header-bg: #232526 !important;
+    --header-color: #fff !important;
+    --breadcrumbs-bg: #232526 !important;
+    --breadcrumbs-link-fg: #fff !important;
+    --hairline-color: #232526 !important;
+    --border-color: #232526 !important;
+}
+body {
+    background: var(--body-bg) !important;
+    color: var(--body-fg) !important;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+.sidebar {
+    background: rgba(30, 34, 40, 0.92) !important;
+    backdrop-filter: blur(8px) saturate(1.2);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+    border-right: 2px solid #222831;
+}
+.navbar {
+    background: linear-gradient(90deg, #4f8cff 0%, #232526 100%) !important;
+    box-shadow: 0 2px 16px rgba(79, 140, 255, 0.13);
+}
+.brand-link {
+    font-weight: bold;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    color: #fff !important;
+}
+.sidebar .nav-link.active, .sidebar .nav-link:hover {
+    background: linear-gradient(90deg, #4f8cff 0%, #232526 100%) !important;
+    color: #fff !important;
+    border-radius: 8px;
+}
+.sidebar .nav-link {
+    color: #b0b8c1 !important;
+    font-weight: 500;
+    border-radius: 8px;
+    margin: 0.1em 0;
+    transition: background 0.2s, color 0.2s;
+}
+.btn-primary, .btn-success, .btn-info, .btn-warning, .btn-danger {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px #4f8cff22;
+}
+.card, .modal-content {
+    border-radius: 1.2rem !important;
+    box-shadow: 0 4px 24px 0 rgba(79, 140, 255, 0.10);
+    background: rgba(40, 44, 52, 0.98) !important;
+    color: #e0e6ed !important;
+}
+input, select, textarea {
+    border-radius: 7px !important;
+    background: #23272f !important;
+    color: #e0e6ed !important;
+    border: 1.5px solid #4f8cff44 !important;
+}
+::-webkit-scrollbar {
+    width: 8px;
+    background: #232526;
+}
+::-webkit-scrollbar-thumb {
+    background: #4f8cff;
+    border-radius: 8px;
+}
+.content, .dashboard, .breadcrumbs, #content, #container, .main, .module, .card, .modal-content, .login #container, .login, .login #content, .login #header, .login .form-row, .login .submit-row, .login .password-reset-link {
+    background: #202225 !important;
+    color: #e0e6ed !important;
+    box-shadow: none !important;
+}
+#content, .main, #container {
+    background: #181a1b !important;
+}
+.breadcrumbs, .breadcrumbs * {
+    background: #232526 !important;
+    color: #b0b8c1 !important;
+}
+hr, .hairline, .module, .card, .modal-content {
+    border-color: #3a3f47 !important;
+}
+.form-row, table, th, td, fieldset, .inline-group, .module caption, .module h2, .inline-heading, .collapse summary, .object-tools, .paginator, .submit-row, .selector-chosen, .selector-available, .selector-chooser, .selector, .selector select, .selector input, .selector label, .selector .selector-filter {
+    background: #23262b !important;
+    color: #e0e6ed !important;
+    border-color: #3a3f47 !important;
+}
+.recent-actions .card, 
+.recent-actions .timeline-event, 
+.recent-actions .timeline-item, 
+.dashboard .recent-actions .card, 
+.dashboard .recent-actions .timeline-event, 
+.dashboard .recent-actions .timeline-item, 
+.recent-actions .history, 
+.recent-actions .history * {
+    background: #23262b !important;
+    color: #e0e6ed !important;
+    border-color: #3a3f47 !important;
+} 
+.content-wrapper, .dashboard .content-wrapper {
+    background: #202225 !important;
+    color: #e0e6ed !important;
+} 
+.main-footer, .footer, .dashboard .main-footer {
+    background: #202225 !important;
+    color: #e0e6ed !important;
+    border-top: 1px solid #3a3f47 !important;
+} 

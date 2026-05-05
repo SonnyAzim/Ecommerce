@@ -1,0 +1,32 @@
+{% if announcement %}
+<header class="bg-gradient-primary border-bottom announcement-bar py-2">
+  <div class="container d-flex flex-column flex-md-row align-items-center justify-content-center">
+    <div class="top-bar small text-white fw-semibold text-center w-100">
+      <i class="bi bi-megaphone me-2"></i>{{ announcement.message|safe }}
+    </div>
+  </div>
+</header>
+<style>
+.announcement-bar {
+  background: var(--accent-color) !important;
+  color: white !important;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  z-index: 1100;
+}
+.announcement-bar .bi-megaphone {
+  font-size: 1.2em;
+  vertical-align: -0.1em;
+}
+@media (max-width: 767px) {
+  .announcement-bar {
+    font-size: 0.98rem;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+    border-radius: 0 0 12px 12px;
+  }
+}
+</style>
+{% endif %}

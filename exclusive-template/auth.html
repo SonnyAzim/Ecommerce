@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Circle | Exclusive Vault</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body style="background: var(--primary); color: var(--text-main); font-family: 'Inter', sans-serif;">
+    <div class="cursor"></div>
+    
+    <nav style="padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center;">
+        <a href="index.html" style="font-weight: 600; font-size: 1.2rem; letter-spacing: 2px; text-decoration: none; color: inherit;">EXCLUSIVE.</a>
+        <a href="index.html" style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); text-decoration: none;">Return to Store</a>
+    </nav>
+
+    <main class="container" style="min-height: 80vh; display: flex; align-items: center; justify-content: center;">
+        <div class="reveal" style="width: 100%; max-width: 500px; background: var(--glass); border: 1px solid var(--glass-border); padding: 4rem; backdrop-filter: blur(20px);">
+            <div id="auth-header" style="text-align: center; margin-bottom: 3rem;">
+                <h1 style="font-size: 2.5rem; margin-bottom: 1rem;" id="auth-title">Join <br> <span class="gold-text">The Circle.</span></h1>
+                <p style="color: var(--text-dim); font-size: 0.8rem; letter-spacing: 1px;" id="auth-subtitle">ENTER YOUR CREDENTIALS TO ACCESS THE VAULT</p>
+            </div>
+
+            <form id="auth-form" style="display: flex; flex-direction: column; gap: 2rem;">
+                <div id="name-field" style="display: none;">
+                    <label style="display: block; font-size: 0.6rem; letter-spacing: 2px; margin-bottom: 0.5rem; color: var(--accent); text-transform: uppercase;">Full Name</label>
+                    <input type="text" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--glass-border); padding: 0.8rem 0; color: white; outline: none; font-family: inherit;">
+                </div>
+                <div>
+                    <label style="display: block; font-size: 0.6rem; letter-spacing: 2px; margin-bottom: 0.5rem; color: var(--accent); text-transform: uppercase;">Email Address</label>
+                    <input type="email" required style="width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--glass-border); padding: 0.8rem 0; color: white; outline: none; font-family: inherit;">
+                </div>
+                <div>
+                    <label style="display: block; font-size: 0.6rem; letter-spacing: 2px; margin-bottom: 0.5rem; color: var(--accent); text-transform: uppercase;">Password</label>
+                    <input type="password" required style="width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--glass-border); padding: 0.8rem 0; color: white; outline: none; font-family: inherit;">
+                </div>
+
+                <button type="submit" class="btn-exclusive" style="width: 100%; margin-top: 2rem;" id="submit-btn">Authorize</button>
+            </form>
+
+            <div style="margin-top: 3rem; text-align: center; font-size: 0.8rem; color: var(--text-dim);">
+                <p id="toggle-text">Don't have access? <span id="auth-toggle" style="color: var(--accent); cursor: pointer; text-decoration: underline;">Request Membership</span></p>
+            </div>
+        </div>
+    </main>
+
+    <div class="notification" id="notification">Identity Verified.</div>
+
+    <script type="module">
+        const cursor = document.querySelector('.cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        const form = document.getElementById('auth-form');
+        const title = document.getElementById('auth-title');
+        const subtitle = document.getElementById('auth-subtitle');
+        const toggle = document.getElementById('auth-toggle');
+        const toggleText = document.getElementById('toggle-text');
+        const nameField = document.getElementById('name-field');
+        const submitBtn = document.getElementById('submit-btn');
+        const notification = document.getElementById('notification');
+
+        let isLogin = true;
+
+        toggle.addEventListener('click', () => {
+            isLogin = !isLogin;
+            if (isLogin) {
+                title.innerHTML = 'Join <br> <span class="gold-text">The Circle.</span>';
+                subtitle.innerText = 'ENTER YOUR CREDENTIALS TO ACCESS THE VAULT';
+                nameField.style.display = 'none';
+                submitBtn.innerText = 'Authorize';
+                toggleText.innerHTML = "Don't have access? <span id='auth-toggle' style='color: var(--accent); cursor: pointer; text-decoration: underline;'>Request Membership</span>";
+            } else {
+                title.innerHTML = 'Request <br> <span class="gold-text">Membership.</span>';
+                subtitle.innerText = 'SUBMIT YOUR DETAILS FOR CONSIDERATION';
+                nameField.style.display = 'block';
+                submitBtn.innerText = 'Submit Application';
+                toggleText.innerHTML = "Already a member? <span id='auth-toggle' style='color: var(--accent); cursor: pointer; text-decoration: underline;'>Authorize Identity</span>";
+            }
+            // Re-attach listener because innerHTML wipes it
+            document.getElementById('auth-toggle').addEventListener('click', arguments.callee);
+        });
+
+        // Fixed re-attachment logic
+        const attachToggle = () => {
+            document.getElementById('auth-toggle').addEventListener('click', () => {
+                isLogin = !isLogin;
+                updateUI();
+                attachToggle();
+            });
+        };
+
+        const updateUI = () => {
+            if (isLogin) {
+                title.innerHTML = 'Join <br> <span class="gold-text">The Circle.</span>';
+                subtitle.innerText = 'ENTER YOUR CREDENTIALS TO ACCESS THE VAULT';
+                nameField.style.display = 'none';
+                submitBtn.innerText = 'Authorize';
+                toggleText.innerHTML = "Don't have access? <span id='auth-toggle' style='color: var(--accent); cursor: pointer; text-decoration: underline;'>Request Membership</span>";
+            } else {
+                title.innerHTML = 'Request <br> <span class="gold-text">Membership.</span>';
+                subtitle.innerText = 'SUBMIT YOUR DETAILS FOR CONSIDERATION';
+                nameField.style.display = 'block';
+                submitBtn.innerText = 'Submit Application';
+                toggleText.innerHTML = "Already a member? <span id='auth-toggle' style='color: var(--accent); cursor: pointer; text-decoration: underline;'>Authorize Identity</span>";
+            }
+        }
+        attachToggle();
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            notification.innerText = isLogin ? "Identity Verified. Welcome back." : "Application Received. Awaiting Review.";
+            notification.classList.add('active');
+            
+            setTimeout(() => {
+                if (isLogin) {
+                    localStorage.setItem('exclusive_user', JSON.stringify({ name: 'Alex Obsidian', tier: 'Obsidian' }));
+                    window.location.href = 'profile.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+            }, 2000);
+        });
+
+        setTimeout(() => document.querySelector('.reveal').classList.add('active'), 100);
+    </script>
+</body>
+</html>

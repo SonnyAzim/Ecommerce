@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronos Series 01 | Minimal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'modern/css/style.css' %}">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="{% url 'core:home' %}" class="logo">minimal.</a>
+            
+            <ul class="nav-links">
+                <li><a href="{% url 'core:home' %}">Shop</a></li>
+                <li><a href="{% url 'core:about' %}">Stories</a></li>
+                <li><a href="{% url 'core:about' %}">About</a></li>
+                <li><a href="{% url 'core:contact' %}">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="cart-icon" id="cart-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count">{{ cart.items.count }}</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail -->
+    <section style="padding: 100px 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;">
+                <!-- Product Image -->
+                <div class="product-image" style="margin-bottom: 0;">
+                    {% if product.images.all %}
+                    <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000&auto=format&fit=crop" alt="{{ product.name }}">
+                    {% endif %}
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info-detail">
+                    <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;">{{ product.category.name }}</p>
+                    <h1 style="font-size: 3rem; margin-bottom: 1rem;">{{ product.name }}</h1>
+                    <p style="font-size: 1.5rem; margin-bottom: 2rem; font-weight: 500;">
+                        {% if product.discount_price %}
+                        <span style="color: #ff4757;">${{ product.discount_price }}</span>
+                        <span style="text-decoration: line-through; color: var(--text-secondary); font-size: 1.2rem; margin-left: 1rem;">${{ product.price }}</span>
+                        {% else %}
+                        ${{ product.price }}
+                        {% endif %}
+                    </p>
+                    
+                    <div style="margin-bottom: 2.5rem; color: var(--text-secondary);">
+                        {{ product.description|safe }}
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <form action="{% url 'cart:add_to_cart' product.id %}" method="post" style="display: flex; gap: 1rem; width: 100%;">
+                            {% csrf_token %}
+                            <input type="number" name="quantity" value="1" min="1" style="width: 60px; height: 50px; border: 1px solid var(--border-color); border-radius: 4px; text-align: center; font-family: inherit;">
+                            <button type="submit" class="btn" style="flex: 1; border: none; cursor: pointer;">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="products-section" style="background: var(--card-bg); padding: 80px 0;">
+        <div class="container">
+            <h2 class="section-title">You may also like</h2>
+            <div class="product-grid" style="grid-template-columns: repeat(4, 1fr);">
+                {% for rec in recommendations %}
+                <div class="product-card" style="background: white; padding: 1rem; border-radius: 8px;">
+                    <a href="{% url 'products:product_detail' rec.slug %}">
+                        <div class="product-image" style="background: var(--card-bg);">
+                            {% if rec.images.all %}
+                            <img src="{{ rec.images.first.image.url }}" alt="{{ rec.name }}">
+                            {% else %}
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000&auto=format&fit=crop" alt="{{ rec.name }}">
+                            {% endif %}
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <a href="{% url 'products:product_detail' rec.slug %}"><h3>{{ rec.name }}</h3></a>
+                        <p class="product-price">${{ rec.price }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Minimal Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Overlay (Copied for functionality) -->
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span class="close-cart" id="close-cart">&times;</span>
+        </div>
+        <div class="cart-items">
+            <p style="text-align: center; color: var(--text-secondary); margin-top: 2rem;">Your cart is empty.</p>
+        </div>
+        <div class="cart-total">
+            <div class="total-row">
+                <span>Total</span>
+                <span>$0.00</span>
+            </div>
+            <a href="{% url 'checkout:checkout' %}" class="btn" style="width: 100%; text-align: center;">Checkout</a>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="{% static 'modern/js/script.js' %}"></script>
+</body>
+</html>

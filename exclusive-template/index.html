@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exclusive | The Elite Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="cursor"></div>
+    
+    <nav style="position: fixed; top: 0; width: 100%; padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; z-index: 100;">
+      <div style="font-weight: 600; font-size: 1.2rem; letter-spacing: 2px;">EXCLUSIVE.</div>
+      
+      <!-- Desktop Menu -->
+      <div class="desktop-menu" style="display: flex; gap: 3rem; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; align-items: center;">
+        <a href="#collection" style="color: inherit; text-decoration: none;">Collection</a>
+        <a href="auth.html" id="nav-auth-link" style="color: inherit; text-decoration: none;">Identity</a>
+        <div id="search-trigger" style="cursor: pointer;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        </div>
+        <div id="cart-trigger" style="position: relative; cursor: pointer; display: flex; align-items: center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="badge" id="cart-count">0</span>
+        </div>
+      </div>
+
+      <!-- Mobile Trigger -->
+      <div class="mobile-trigger" id="mobile-menu-open" style="display: none; cursor: pointer;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M3 6h18M3 18h18"></path></svg>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobile-menu">
+      <span class="close-btn" id="mobile-menu-close">&times;</span>
+      <div class="mobile-links">
+        <a href="#collection" class="mobile-link">Collection</a>
+        <a href="#" class="mobile-link">The Heritage</a>
+        <a href="#" class="mobile-link">The Circle</a>
+      </div>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+      <span class="close-btn" id="search-close">&times;</span>
+      <div class="search-container">
+        <input type="text" id="search-input" placeholder="Search The Vault..." autocomplete="off">
+        <div id="search-results" class="search-results"></div>
+      </div>
+    </div>
+
+    <div class="cart-drawer" id="cart-drawer">
+      <div class="cart-header">
+        <h2 style="font-weight: 300; text-transform: uppercase; letter-spacing: 2px;">Your Selection</h2>
+        <span id="close-cart" style="cursor: pointer; font-size: 1.5rem;">&times;</span>
+      </div>
+      <div class="cart-items-container" id="cart-items">
+        <!-- JS Inject -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Subtotal</span>
+          <span id="cart-total-price">$0.00</span>
+        </div>
+        <button class="btn-exclusive" style="width: 100%;">Checkout</button>
+      </div>
+    </div>
+
+    <div class="notification" id="notification">Item Added to Vault</div>
+
+    <div class="product-modal" id="product-modal">
+      <div class="modal-content">
+        <span id="close-modal" class="close-btn">&times;</span>
+        <div class="modal-grid">
+          <div class="modal-img-container">
+            <img src="" id="modal-img" alt="Product">
+          </div>
+          <div class="modal-info">
+            <p id="modal-category" class="card-category"></p>
+            <h2 id="modal-title" style="font-size: 3rem; font-weight: 300; text-transform: uppercase; margin-bottom: 1rem;"></h2>
+            <p id="modal-price" style="color: var(--accent); font-size: 1.5rem; margin-bottom: 2rem;"></p>
+            <p id="modal-desc" style="color: var(--text-dim); margin-bottom: 3rem; line-height: 1.8;"></p>
+            <button class="btn-exclusive" id="modal-add-btn" style="width: 100%;">Add To Vault</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="light-toggle" id="light-toggle" title="Ambient Lighting">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path><circle cx="12" cy="12" r="4"></circle></svg>
+    </div>
+
+    <main>
+      <section class="hero container">
+        <div class="hero-bg" id="hero-bg"></div>
+        <div class="reveal">
+          <h1>Elegance <br> redefined <br> <span class="gold-text">2024.</span></h1>
+          <p style="max-width: 400px; color: var(--text-dim); margin-bottom: 3rem;">A curated selection of the world's most exquisite pieces, designed for those who command the room without saying a word.</p>
+          <button class="btn-exclusive">Enter The Vault</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1539109136881-3be061694b93?q=80&w=2000&auto=format&fit=crop" class="hero-floating-img" alt="Luxury Fashion">
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <!-- SECRET VAULT (MEMBER ONLY) -->
+      <section id="secret-vault" class="container" style="display: none; padding: 12rem 0; border-top: 1px solid var(--accent); background: linear-gradient(to bottom, rgba(212, 175, 55, 0.05), transparent);">
+        <div class="reveal">
+          <h2 style="font-size: 5rem; font-weight: 300; text-transform: uppercase; margin-bottom: 1rem;">The Secret <span class="gold-text">Vault.</span></h2>
+          <p style="color: var(--accent); letter-spacing: 4px; font-size: 0.7rem; margin-bottom: 4rem;">MEMBERS-ONLY ACQUISITIONS</p>
+          <div class="exclusive-grid" id="secret-grid">
+            <!-- JS Inject -->
+          </div>
+        </div>
+      </section>
+
+      <section class="container" style="text-align: center; padding: 12rem 0;">
+        <div class="reveal">
+          <p style="color: var(--accent); letter-spacing: 4px; font-size: 0.7rem; margin-bottom: 3rem;">CIRCLE PERSPECTIVES</p>
+          <div id="testimonial-slider" style="max-width: 800px; margin: 0 auto;">
+            <p style="font-size: 2.5rem; font-weight: 300; font-style: italic; line-height: 1.4;">"The curation here is unmatched. It's not just a store; it's a statement of identity."</p>
+            <p style="margin-top: 2rem; letter-spacing: 2px;">&mdash; JASON V. (OBSIDIAN MEMBER)</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="collection" class="container">
+        <!-- ... existing content ... -->
+      </section>
+
+      <!-- INTELLIGENCE NEWSLETTER -->
+      <section class="intelligence-section reveal">
+        <div class="container">
+          <h2 style="font-size: 4rem; font-weight: 300; text-transform: uppercase; margin-bottom: 1rem;">The Intelligence.</h2>
+          <p style="color: var(--text-dim); margin-bottom: 4rem; letter-spacing: 2px;">JOIN THE ELITE LIST FOR PRIVATE RELEASES</p>
+          <form id="newsletter-form">
+            <input type="email" class="intelligence-input" placeholder="Your Digital Address">
+            <br>
+            <button class="btn-exclusive">Request Briefing</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="container" style="text-align: center;">
+        <div class="reveal">
+          <h2 style="font-size: 5vw; font-weight: 300; margin-bottom: 2rem;">"Luxury is not about price. <br> It is about <span class="gold-text">rarity</span>."</h2>
+          <button class="btn-exclusive">Join The Circle</button>
+        </div>
+      </section>
+    </main>
+
+    <footer style="padding: 4rem; border-top: 1px solid var(--glass-border); text-align: center; color: var(--text-dim); font-size: 0.8rem; letter-spacing: 2px;">
+      &copy; 2024 EXCLUSIVE COLLECTION. ALL RIGHTS RESERVED.
+    </footer>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

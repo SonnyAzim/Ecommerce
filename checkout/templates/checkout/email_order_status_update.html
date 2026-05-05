@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: Arial, sans-serif; font-size: 15px; color: #222; }
+    .email-box { max-width: 600px; margin: auto; background: #fff; border-radius: 10px; border: 1px solid #eee; padding: 24px; }
+    h2 { color: #a4508b; }
+    .order-summary { margin: 1.5em 0; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 1em; }
+    th, td { border: 1px solid #eee; padding: 8px; text-align: left; }
+    th { background: #f3e6f5; color: #5f0a87; }
+    .total { font-weight: bold; color: #a4508b; }
+    .footer { margin-top: 2em; font-size: 0.95em; color: #888; text-align: center; }
+  </style>
+</head>
+<body>
+<div class="email-box">
+  <h2>Your order status has been updated!</h2>
+  <p>Hi {{ user.get_full_name|default:user.username }},</p>
+  <p>Your order <strong>#{{ order.id }}</strong> is now <strong>{{ order.status|capfirst }}</strong>.</p>
+  <div class="order-summary">
+    <h4>Order Summary</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Unit Price</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for item in order.items.all %}
+        <tr>
+          <td>{{ item.product.name }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>${{ item.price|floatformat:2 }}</td>
+          <td>${{ item.price|floatformat:2|add:item.quantity|floatformat:2 }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <div class="total">Order Total: ${{ order.total|floatformat:2 }}</div>
+  </div>
+  <p><strong>Shipping Address:</strong><br>{{ order.shipping_address }}</p>
+  <p><strong>Billing Address:</strong><br>{{ order.billing_address }}</p>
+  <div class="footer">
+    If you have any questions, reply to this email or contact support@example.com<br>
+    Ecommerce &copy; {{ now|date:"Y" }}
+  </div>
+</div>
+</body>
+</html> 

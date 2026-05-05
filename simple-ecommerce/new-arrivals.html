@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Arrivals | Minimal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .new-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="index.html" class="logo">minimal.</a>
+            
+            <ul class="nav-links">
+                <li><a href="category.html">Shop</a></li>
+                <li><a href="sale.html" style="color: #ff4757;">Sale</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="wishlist.html" title="Wishlist">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                </a>
+                <a href="profile.html" title="Profile">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </a>
+                <div class="cart-icon" id="cart-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section style="padding: 100px 0 60px; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 4rem;">New Arrivals.</h1>
+            <p style="color: var(--text-secondary); font-size: 1.2rem;">Fresh designs, premium materials, and timeless aesthetics.</p>
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section style="padding-bottom: 100px;">
+        <div class="container">
+            <div class="product-grid">
+                
+                <div class="product-card">
+                    <div class="product-image" style="position: relative;">
+                        <span class="new-badge">New</span>
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000&auto=format&fit=crop" alt="Minimalist Watch">
+                    </div>
+                    <div class="product-info">
+                        <h3>Chronos Series 01</h3>
+                        <p class="product-price">$249.00</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="position: relative;">
+                        <span class="new-badge">New</span>
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000&auto=format&fit=crop" alt="Premium Headphones">
+                    </div>
+                    <div class="product-info">
+                        <h3>Aura Wireless ANC</h3>
+                        <p class="product-price">$399.00</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="position: relative;">
+                        <span class="new-badge">New</span>
+                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?q=80&w=1000&auto=format&fit=crop" alt="Mechanical Keyboard">
+                    </div>
+                    <div class="product-info">
+                        <h3>Tactile Pro Keyboard</h3>
+                        <p class="product-price">$189.00</p>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="position: relative;">
+                        <span class="new-badge">New</span>
+                        <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=1000&auto=format&fit=crop" alt="Designer Tablet">
+                    </div>
+                    <div class="product-info">
+                        <h3>Slate Note Pro</h3>
+                        <p class="product-price">$599.00</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Minimal Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

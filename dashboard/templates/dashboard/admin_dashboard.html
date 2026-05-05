@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="admin-dashboard-container">
+    <h1>Admin Dashboard</h1>
+    <form method="get" class="date-range-form">
+        <label for="start_date">Start Date:</label>
+        <input type="date" id="start_date" name="start_date" value="{{ start_date }}">
+        <label for="end_date">End Date:</label>
+        <input type="date" id="end_date" name="end_date" value="{{ end_date }}">
+        <button type="submit" class="btn btn-primary">Apply</button>
+        <a href="?start_date={{ today|date:'Y-m-d'|add:'-29' }}&end_date={{ today|date:'Y-m-d' }}" class="btn btn-secondary">Last 30 Days</a>
+    </form>
+    <div class="dashboard-metrics">
+        <div class="metric-card">
+            <div class="metric-label">Total Sales</div>
+            <div class="metric-value">${{ total_sales|floatformat:2 }}</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Total Orders</div>
+            <div class="metric-value">{{ total_orders }}</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Total Users</div>
+            <div class="metric-value">{{ total_users }}</div>
+        </div>
+    </div>
+    <div class="dashboard-section">
+        <h3>Sales Trend (Last 12 Months)</h3>
+        <canvas id="salesChart" height="80"></canvas>
+    </div>
+    <div class="dashboard-section">
+        <h3>Orders by Status</h3>
+        <canvas id="statusChart" height="80"></canvas>
+    </div>
+    <div class="dashboard-section">
+        <h3>Top Selling Products</h3>
+        <ul class="top-products-list">
+            {% for product in top_products %}
+            <li>{{ product.name }} ({{ product.sold|default:0 }} sold)</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="dashboard-section">
+        <h3>User Signups (Last 12 Months)</h3>
+        <canvas id="userSignupsChart" height="80"></canvas>
+    </div>
+    <div class="dashboard-section">
+        <h3>Top Categories by Sales</h3>
+        <canvas id="topCategoriesChart" height="80"></canvas>
+    </div>
+</div>
+<style>
+.admin-dashboard-container { max-width: 900px; margin: 2rem auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); padding: 2.5rem; }
+.dashboard-metrics { display: flex; gap: 2rem; margin-bottom: 2rem; }
+.metric-card { background: #f8f9fa; border-radius: 8px; padding: 1.5rem 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03); text-align: center; flex: 1; }
+.metric-label { font-size: 1.1rem; color: #888; margin-bottom: 0.5rem; }
+.metric-value { font-size: 2rem; font-weight: 700; color: #007bff; }
+.dashboard-section { margin-bottom: 2rem; }
+.status-list, .top-products-list { list-style: none; padding: 0; }
+.status-list li, .top-products-list li { font-size: 1.1rem; margin-bottom: 0.5rem; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const salesCtx = document.getElementById('salesChart').getContext('2d');
+const salesChart = new Chart(salesCtx, {
+    type: 'line',
+    data: {
+        labels: {{ months|safe }},
+        datasets: [{
+            label: 'Sales',
+            data: {{ sales_by_month|safe }},
+            borderColor: '#007bff',
+            backgroundColor: 'rgba(0,123,255,0.1)',
+            fill: true,
+            tension: 0.3,
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+const statusCtx = document.getElementById('statusChart').getContext('2d');
+const statusChart = new Chart(statusCtx, {
+    type: 'bar',
+    data: {
+        labels: {{ status_labels|safe }},
+        datasets: [{
+            label: 'Orders',
+            data: {{ status_counts|safe }},
+            backgroundColor: '#28a745',
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+const userSignupsCtx = document.getElementById('userSignupsChart').getContext('2d');
+const userSignupsChart = new Chart(userSignupsCtx, {
+    type: 'line',
+    data: {
+        labels: {{ months|safe }},
+        datasets: [{
+            label: 'User Signups',
+            data: {{ user_signups_by_month|safe }},
+            borderColor: '#ff9800',
+            backgroundColor: 'rgba(255,152,0,0.1)',
+            fill: true,
+            tension: 0.3,
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+const topCategoriesCtx = document.getElementById('topCategoriesChart').getContext('2d');
+const topCategoriesChart = new Chart(topCategoriesCtx, {
+    type: 'bar',
+    data: {
+        labels: {{ top_category_names|safe }},
+        datasets: [{
+            label: 'Sales',
+            data: {{ top_category_sales|safe }},
+            backgroundColor: '#17a2b8',
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+{% endblock %} 

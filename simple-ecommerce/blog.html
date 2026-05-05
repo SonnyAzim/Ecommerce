@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stories | Minimal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="index.html" class="logo">minimal.</a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Shop</a></li>
+                <li><a href="sale.html" style="color: #ff4757;">Sale</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="wishlist.html" title="Wishlist">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                </a>
+                <a href="profile.html" title="Profile">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </a>
+                <div class="cart-icon" id="cart-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section style="padding: 100px 0 60px; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 4rem;">Stories.</h1>
+            <p style="color: var(--text-secondary); font-size: 1.2rem;">Insights into our design process and community.</p>
+        </div>
+    </section>
+
+    <!-- Blog Posts -->
+    <section style="padding-bottom: 100px;">
+        <div class="container">
+            <div style="max-width: 900px; margin: 0 auto;">
+                
+                <article class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1200&auto=format&fit=crop" style="width: 100%; border-radius: 8px; margin-bottom: 2rem;">
+                    <div class="blog-meta">March 15, 2026 &bull; Design</div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;"><a href="blog-post.html">The Art of Mindful Living</a></h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">How we curated our latest collection to promote a sense of calm and order in your daily life. We explore the intersection of functionality and aesthetics...</p>
+                    <a href="blog-post.html" style="text-decoration: underline; font-weight: 500;">Read More</a>
+                </article>
+
+                <article class="blog-card">
+                    <img src="https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?q=80&w=1200&auto=format&fit=crop" style="width: 100%; border-radius: 8px; margin-bottom: 2rem;">
+                    <div class="blog-meta">March 02, 2026 &bull; Craftsmanship</div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;"><a href="#">Sourcing Ethical Materials</a></h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">A deep dive into our supply chain and the artisans who make our products possible. We believe that transparency is the first step towards a better future...</p>
+                    <a href="#" style="text-decoration: underline; font-weight: 500;">Read More</a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Minimal Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span class="close-cart" id="close-cart">&times;</span>
+        </div>
+        <div class="cart-items">
+            <p style="text-align: center; color: var(--text-secondary); margin-top: 2rem;">Your cart is empty.</p>
+        </div>
+        <div class="cart-total">
+            <div class="total-row">
+                <span>Total</span>
+                <span>$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn" style="width: 100%; text-align: center;">Checkout</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

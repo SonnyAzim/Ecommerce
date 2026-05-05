@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Profile | Minimal{% endblock %}
+
+{% block content %}
+    <section style="padding: 100px 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 250px 1fr; gap: 6rem; align-items: start;">
+                
+                <!-- Sidebar -->
+                <aside>
+                    <div style="margin-bottom: 3rem; display: flex; align-items: center; gap: 1rem;">
+                        {% if user_profile.profile_image %}
+                        <img src="{{ user_profile.profile_image.url }}" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                        {% else %}
+                        <div style="width: 50px; height: 50px; background: var(--border-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                            {{ user.username|slice:":1"|upper }}
+                        </div>
+                        {% endif %}
+                        <div>
+                            <h4 style="font-size: 1rem;">{{ user.username }}</h4>
+                            <a href="{% url 'accounts:logout' %}" style="font-size: 0.8rem; color: var(--text-secondary); text-decoration: underline;">Logout</a>
+                        </div>
+                    </div>
+                    <ul style="list-style: none; line-height: 2.5; font-size: 0.9rem;">
+                        <li><a href="{% url 'accounts:profile' %}" style="font-weight: 700; color: var(--text-primary);">Account Info</a></li>
+                        <li><a href="{% url 'accounts:order_history' %}" style="color: var(--text-secondary);">Orders</a></li>
+                        <li><a href="{% url 'accounts:wishlist' %}" style="color: var(--text-secondary);">Wishlist</a></li>
+                    </ul>
+                </aside>
+
+                <!-- Content -->
+                <div style="max-width: 600px;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 3rem;">Account Info.</h2>
+                    
+                    <div style="margin-bottom: 4rem;">
+                        <h4 style="margin-bottom: 1.5rem; font-size: 1.1rem;">Personal Details</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 1.5rem;">
+                            <div>
+                                <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Username</label>
+                                <p>{{ user.username }}</p>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Email</label>
+                                <p>{{ user.email }}</p>
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div>
+                                <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Member Since</label>
+                                <p>{{ member_since|date:"F Y" }}</p>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Phone</label>
+                                <p>{{ user_profile.phone|default:"Not provided" }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'accounts:edit_profile' %}" class="btn" style="padding: 0.8rem 2rem;">Edit Profile</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

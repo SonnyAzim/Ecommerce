@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load form_extras %}
+{% block title %}Edit Profile{% endblock %}
+{% block content %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6 col-xl-5">
+      <div class="card shadow-lg border-0 p-4 animate__animated animate__fadeIn">
+        <h2 class="mb-4 text-center">Edit Profile</h2>
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+        <form method="post" enctype="multipart/form-data" autocomplete="off">
+          {% csrf_token %}
+          {% for field in form %}
+          <div class="mb-3">
+            <label for="id_{{ field.name }}" class="form-label">{{ field.label }}</label>
+            {{ field|add_class:'form-control' }}
+            {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+            {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|striptags }}</div>{% endif %}
+          </div>
+          {% endfor %}
+          {% for field in profile_form %}
+          <div class="mb-3">
+            <label for="id_{{ field.name }}" class="form-label">{{ field.label }}</label>
+            {% if field.name == 'profile_image' and user.userprofile.profile_image %}
+              <div class="mb-2 text-center">
+                <img src="{{ user.userprofile.profile_image.url }}" alt="Avatar" class="rounded-circle mb-2" style="width: 80px; height: 80px; object-fit: cover; border: 2px solid #4f8cff;">
+                <div class="text-muted small">Current Avatar</div>
+              </div>
+            {% elif field.name == 'profile_image' %}
+              <div class="mb-2 text-center">
+                <div class="rounded-circle mb-2 d-flex align-items-center justify-content-center mx-auto" style="width: 80px; height: 80px; background: #f8f9fa; border: 2px solid #4f8cff;">
+                  <svg width="40" height="40" viewBox="0 0 210 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="210" height="150" rx="16" fill="#f8f9fa" stroke="#e9ecef" stroke-width="1.5"/>
+                    <path d="M105 60C97.268 60 91 66.268 91 74C91 81.732 97.268 88 105 88C112.732 88 119 81.732 119 74C119 66.268 112.732 60 105 60ZM105 86C98.373 86 93 80.627 93 74C93 67.373 98.373 62 105 62C111.627 62 117 67.373 117 74C117 80.627 111.627 86 105 86Z" fill="#adb5bd"/>
+                    <path d="M105 64C99.486 64 95 68.486 95 74C95 79.514 99.486 84 105 84C110.514 84 115 79.514 115 74C115 68.486 110.514 64 105 64ZM105 82C100.589 82 97 78.411 97 74C97 69.589 100.589 66 105 66C109.411 66 113 69.589 113 74C113 78.411 109.411 82 105 82Z" fill="#adb5bd"/>
+                    <circle cx="105" cy="74" r="3" fill="#adb5bd"/>
+                  </svg>
+                </div>
+                <div class="text-muted small">No Avatar</div>
+              </div>
+            {% endif %}
+            {% if field.name != 'profile_image' %}
+              {{ field|add_class:'form-control' }}
+            {% else %}
+              {{ field }}
+            {% endif %}
+            {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+            {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|striptags }}</div>{% endif %}
+          </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Save Changes</button>
+          <a href="{% url 'accounts:dashboard' %}" class="btn btn-secondary w-100 mt-2">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

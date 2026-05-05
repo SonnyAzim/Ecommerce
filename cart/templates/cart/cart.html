@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Your Cart | Minimal{% endblock %}
+
+{% block content %}
+    <section style="padding: 100px 0;">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 4rem;">Your Cart.</h1>
+
+            {% if cart.items.exists %}
+            <div style="display: grid; grid-template-columns: 1fr 350px; gap: 4rem; align-items: start;">
+                
+                <!-- Items -->
+                <div class="cart-items-list">
+                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); color: var(--text-secondary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">
+                        <span>Product</span>
+                        <span>Price</span>
+                        <span>Quantity</span>
+                        <span style="text-align: right;">Total</span>
+                    </div>
+
+                    {% for item in cart.items.all %}
+                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 2rem 0; border-bottom: 1px solid var(--border-color); align-items: center;">
+                        <div style="display: flex; gap: 1.5rem; align-items: center;">
+                            {% if item.product.images.all %}
+                            <img src="{{ item.product.images.first.image.url }}" style="width: 80px; height: 100px; object-fit: cover; border-radius: 4px;">
+                            {% else %}
+                            <div style="width: 80px; height: 100px; background: var(--card-bg); border-radius: 4px;"></div>
+                            {% endif %}
+                            <div>
+                                <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;"><a href="{% url 'products:product_detail' item.product.slug %}">{{ item.product.name }}</a></h4>
+                                {% if item.variant %}
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">{{ item.variant.color|title }} / {{ item.variant.size }}</p>
+                                {% endif %}
+                                <form action="{% url 'cart:remove_cart_item' item.id %}" method="POST">
+                                    {% csrf_token %}
+                                    <button type="submit" style="background: none; border: none; color: var(--text-secondary); font-size: 0.8rem; text-decoration: underline; cursor: pointer; padding: 0;">Remove</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div style="font-weight: 500;">${{ item.get_item_price }}</div>
+                        <div>
+                            <form action="{% url 'cart:update_cart_item' item.id %}" method="POST" style="display: flex; align-items: center; gap: 0.5rem;">
+                                {% csrf_token %}
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{% if item.variant %}{{ item.variant.stock }}{% else %}{{ item.product.stock }}{% endif %}" onchange="this.form.submit()" style="width: 60px; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px;">
+                            </form>
+                        </div>
+                        <div style="text-align: right; font-weight: 700;">${{ item.get_total_item_price }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Summary -->
+                <div style="background: var(--card-bg); padding: 2.5rem; border-radius: 8px;">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 2rem;">Order Summary</h3>
+                    
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; color: var(--text-secondary);">
+                        <span>Subtotal</span>
+                        <span>${{ cart.get_total_price }}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; color: var(--text-secondary);">
+                        <span>Shipping</span>
+                        <span>Calculated at checkout</span>
+                    </div>
+                    
+                    {% if cart.coupon %}
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; color: #2ecc71;">
+                        <span>Coupon ({{ cart.coupon.code }})</span>
+                        <span>-${{ cart.get_coupon_discount }}</span>
+                    </div>
+                    {% endif %}
+
+                    <div style="display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); font-weight: 700; font-size: 1.2rem;">
+                        <span>Total</span>
+                        <span>${{ cart.get_final_total }}</span>
+                    </div>
+
+                    <a href="{% url 'checkout:checkout' %}" class="btn" style="width: 100%; padding: 1.2rem; margin-top: 2.5rem; display: block; text-align: center;">Proceed to Checkout</a>
+                    
+                    <div style="margin-top: 2rem;">
+                        <form action="{% url 'cart:cart' %}" method="POST" style="display: flex; gap: 0.5rem;">
+                            {% csrf_token %}
+                            <input type="text" name="code" placeholder="Coupon Code" style="flex: 1; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 4px; font-family: inherit;">
+                            <button type="submit" class="btn" style="padding: 0.8rem 1.2rem; background: transparent; border: 1px solid var(--text-primary); color: var(--text-primary);">Apply</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+            {% else %}
+            <div style="text-align: center; padding: 100px 0;">
+                <p style="color: var(--text-secondary); margin-bottom: 2rem;">Your cart is currently empty.</p>
+                <a href="{% url 'products:shop' %}" class="btn">Start Shopping</a>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

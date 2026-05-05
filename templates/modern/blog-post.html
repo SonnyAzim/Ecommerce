@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Art of Mindful Living | Minimal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'modern/css/style.css' %}">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="{% url 'core:home' %}" class="logo">minimal.</a>
+            
+            <ul class="nav-links">
+                <li><a href="{% url 'products:shop' %}">Shop</a></li>
+                <li><a href="{% url 'products:sales' %}" style="color: #ff4757;">Sale</a></li>
+                <li><a href="{% url 'blog:blog_list' %}">Blog</a></li>
+                <li><a href="{% url 'customer_service:faq' %}">FAQ</a></li>
+                <li><a href="{% url 'core:about' %}">About</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="{% url 'accounts:wishlist' %}" title="Wishlist">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                </a>
+                <a href="{% url 'accounts:profile' %}" title="Profile">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </a>
+                <div class="cart-icon" id="cart-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count">{{ cart.items.count }}</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Post Header -->
+    <header style="padding: 100px 0 60px; text-align: center;">
+        <div class="container">
+            <div style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1.5rem;">March 15, 2026 &bull; Design</div>
+            <h1 style="font-size: 4rem; max-width: 800px; margin: 0 auto 2rem; line-height: 1.2;">The Art of Mindful Living.</h1>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding-bottom: 100px;">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1200&auto=format&fit=crop" style="width: 100%; border-radius: 8px; margin-bottom: 4rem;">
+                
+                <div style="font-size: 1.2rem; line-height: 1.8; color: #333;">
+                    <p style="margin-bottom: 2rem;">Minimalism isn't just about owning fewer things; it's about making room for the things that truly matter. In this article, we explore how our latest collection was designed with the intention of fostering mindfulness and clarity in the home.</p>
+                    
+                    <h2 style="font-size: 2rem; margin: 3rem 0 1.5rem; color: var(--text-primary);">Curated for Calm</h2>
+                    <p style="margin-bottom: 2rem;">Every piece in the collection was vetted through a simple question: Does this serve a clear purpose? We stripped away the excess and focused on the tactile quality of the materials. The cool touch of surgical-grade steel, the warmth of sustainably sourced oak, and the soft patina of Italian leather.</p>
+                    
+                    <blockquote style="border-left: 4px solid var(--accent); padding-left: 2rem; font-style: italic; font-size: 1.5rem; margin: 4rem 0; color: var(--text-secondary);">
+                        "Simplicity is the ultimate sophistication." — Leonardo da Vinci
+                    </blockquote>
+
+                    <p style="margin-bottom: 2rem;">We found that by reducing visual clutter, we could create an environment that encourages presence. A desk isn't just a surface; it's a dedicated space for deep work. A watch isn't just a timepiece; it's a reminder to value every second.</p>
+                </div>
+
+                <!-- Author -->
+                <div style="margin-top: 6rem; padding-top: 3rem; border-top: 1px solid var(--border-color); display: flex; align-items: center; gap: 1.5rem;">
+                    <div style="width: 60px; height: 60px; background: #ddd; border-radius: 50%;"></div>
+                    <div>
+                        <p style="font-weight: 700;">Elena Rossi</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Creative Director at Minimal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Minimal Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'modern/js/script.js' %}"></script>
+</body>
+</html>

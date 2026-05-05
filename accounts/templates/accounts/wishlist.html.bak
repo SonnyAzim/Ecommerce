@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | Minimal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'modern/css/style.css' %}">
+</head>
+<body style="background: var(--card-bg);">
+
+    <!-- Navigation -->
+    <nav style="background: white;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="{% url 'core:home' %}" class="logo">minimal.</a>
+            
+            <ul class="nav-links">
+                <li><a href="{% url 'core:home' %}">Shop</a></li>
+                <li><a href="{% url 'products:sales' %}" style="color: #ff4757;">Sale</a></li>
+                <li><a href="{% url 'blog:blog_list' %}">Blog</a></li>
+                <li><a href="{% url 'customer_service:faq' %}">FAQ</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="{% url 'accounts:wishlist' %}" title="Wishlist">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                </a>
+                <a href="{% url 'accounts:profile' %}" title="Profile">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </a>
+                <div class="cart-icon" id="cart-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count">{{ cart.items.count }}</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <section style="padding: 60px 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 280px 1fr; gap: 4rem;">
+                
+                <!-- Sidebar -->
+                <aside>
+                    <div class="profile-sidebar">
+                        <div style="text-align: center; margin-bottom: 2rem;">
+                            <div style="width: 80px; height: 80px; background: #ddd; border-radius: 50%; margin: 0 auto 1rem;"></div>
+                            <h3>Azim</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary);">Member since 2024</p>
+                        </div>
+                        <ul class="profile-nav">
+                            <li><a href="{% url 'accounts:profile' %}">Dashboard</a></li>
+                            <li><a href="{% url 'accounts:order_history' %}">Order History</a></li>
+                            <li><a href="{% url 'accounts:wishlist' %}" class="active">Wishlist</a></li>
+                            <li><a href="{% url 'modern:track_order' %}">Track Order</a></li>
+                            <li><hr style="border: 0; border-top: 1px solid #ddd; margin: 1rem 0;"></li>
+                            <li><a href="#">Logout</a></li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <main>
+                    <h1 style="margin-bottom: 2rem;">My Wishlist</h1>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+                        
+                        <div class="product-card" style="background: white; padding: 1.5rem; border-radius: 8px; position: relative;">
+                            <button style="position: absolute; top: 1rem; right: 1rem; border: none; background: none; cursor: pointer; color: #ccc;">&times;</button>
+                            <a href="{% url 'products:product_detail' %}">
+                                <div class="product-image" style="background: var(--card-bg);">
+                                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=200&auto=format&fit=crop" alt="Minimalist Watch">
+                                </div>
+                            </a>
+                            <div class="product-info">
+                                <h3 style="font-size: 1.1rem;">Chronos Series 01</h3>
+                                <p class="product-price" style="margin-bottom: 1.5rem;">$249.00</p>
+                                <button class="btn" style="width: 100%; padding: 0.7rem; font-size: 0.8rem;">Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card" style="background: white; padding: 1.5rem; border-radius: 8px; position: relative;">
+                            <button style="position: absolute; top: 1rem; right: 1rem; border: none; background: none; cursor: pointer; color: #ccc;">&times;</button>
+                            <div class="product-image" style="background: var(--card-bg);">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=200&auto=format&fit=crop" alt="Premium Headphones">
+                            </div>
+                            <div class="product-info">
+                                <h3 style="font-size: 1.1rem;">Aura Wireless ANC</h3>
+                                <p class="product-price" style="margin-bottom: 1.5rem;">$399.00</p>
+                                <button class="btn" style="width: 100%; padding: 0.7rem; font-size: 0.8rem;">Add to Cart</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: white;">
+        <div class="container">
+            <p>&copy; 2026 Minimal Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'modern/js/script.js' %}"></script>
+</body>
+</html>

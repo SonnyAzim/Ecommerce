@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sale | Minimal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'modern/css/style.css' %}">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="{% url 'core:home' %}" class="logo">minimal.</a>
+            
+            <ul class="nav-links">
+                <li><a href="{% url 'products:shop' %}">Shop</a></li>
+                <li><a href="{% url 'products:sales' %}" style="color: #ff4757;">Sale</a></li>
+                <li><a href="{% url 'blog:blog_list' %}">Blog</a></li>
+                <li><a href="{% url 'customer_service:faq' %}">FAQ</a></li>
+                <li><a href="{% url 'core:about' %}">About</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="{% url 'accounts:wishlist' %}" title="Wishlist">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                </a>
+                <a href="{% url 'accounts:profile' %}" title="Profile">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </a>
+                <div class="cart-icon" id="cart-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count">{{ cart.items.count }}</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section style="padding: 80px 0; background: #fff5f5; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 3.5rem; color: #ff4757;">Hot Sale.</h1>
+            <p style="font-size: 1.2rem; color: var(--text-secondary);">Enjoy deep discounts on selected items. Limited time only.</p>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products-section" style="padding: 80px 0;">
+        <div class="container">
+            <!-- Filter Form -->
+            <form method="get" style="display: flex; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; align-items: flex-end;">
+                <div>
+                    <label style="display: block; font-size: 0.8rem; margin-bottom: 0.5rem; color: var(--text-secondary);">Category</label>
+                    <select name="category" style="padding: 0.6rem 1rem; border: 1px solid var(--border-color); border-radius: 4px; font-family: inherit;">
+                        <option value="">All Categories</option>
+                        {% for cat in categories %}
+                        <option value="{{ cat.id }}" {% if category_id|default:'' == cat.id|stringformat:'s' %}selected{% endif %}>{{ cat.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; font-size: 0.8rem; margin-bottom: 0.5rem; color: var(--text-secondary);">Min Price</label>
+                    <input type="number" name="min_price" value="{{ min_price|default:'' }}" style="padding: 0.6rem 1rem; border: 1px solid var(--border-color); border-radius: 4px; width: 100px;">
+                </div>
+                <div>
+                    <label style="block; font-size: 0.8rem; margin-bottom: 0.5rem; color: var(--text-secondary);">Max Price</label>
+                    <input type="number" name="max_price" value="{{ max_price|default:'' }}" style="padding: 0.6rem 1rem; border: 1px solid var(--border-color); border-radius: 4px; width: 100px;">
+                </div>
+                <button type="submit" class="btn" style="padding: 0.6rem 2rem;">Filter</button>
+                <a href="?" style="text-decoration: underline; font-size: 0.9rem; color: var(--text-secondary);">Reset</a>
+            </form>
+
+            <div class="product-grid">
+                {% for product in sales_products %}
+                <div class="product-card">
+                    <a href="{% url 'products:product_detail' product.slug %}">
+                        <div class="product-image">
+                            <span class="sale-tag">SALE</span>
+                            {% if product.images.all %}
+                            <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}">
+                            {% else %}
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000&auto=format&fit=crop" alt="{{ product.name }}">
+                            {% endif %}
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <a href="{% url 'products:product_detail' product.slug %}"><h3>{{ product.name }}</h3></a>
+                        <p class="product-price">
+                            <span class="old-price">${{ product.price }}</span> 
+                            <span style="color: #ff4757;">${{ product.discount_price }}</span>
+                        </p>
+                    </div>
+                </div>
+                {% empty %}
+                <div style="grid-column: 1 / -1; text-align: center; padding: 100px 0; color: var(--text-secondary);">
+                    No products on sale right now. Check back soon!
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Minimal Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'modern/js/script.js' %}"></script>
+</body>
+</html>

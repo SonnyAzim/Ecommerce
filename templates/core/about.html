@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About | Minimal{% endblock %}
+
+{% block content %}
+    <header style="padding: 100px 0 60px; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 4rem;">Our Story.</h1>
+        </div>
+    </header>
+
+    <section style="padding-bottom: 100px;">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto; line-height: 2; color: var(--text-secondary);">
+                <p style="margin-bottom: 2rem; font-size: 1.2rem; color: var(--text-primary); font-weight: 500;">Minimal was founded in 2026 with a simple mission: to create high-quality essentials that prioritize purpose over trend.</p>
+                <p style="margin-bottom: 2rem;">We believe that the objects we surround ourselves with have a profound impact on our well-being. By stripping away the unnecessary and focusing on the tactile quality of materials, we create products that foster a sense of calm and clarity.</p>
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop" style="width: 100%; border-radius: 8px; margin: 3rem 0;">
+                <p>Sustainability isn't a feature; it's our foundation. We work exclusively with suppliers who share our commitment to ethical labor and environmental stewardship. Every piece in our collection is designed to last a lifetime, reducing the need for constant consumption.</p>
+            </div>
+        </div>
+    </section>
+{% endblock %}

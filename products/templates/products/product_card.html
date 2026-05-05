@@ -1,0 +1,87 @@
+<div class="card product-card h-100 border-0 shadow-sm">
+  <a href="{% url 'products:product_detail' product.slug %}" class="text-decoration-none text-dark">
+    {% if product.images.first %}
+      <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}" class="card-img-top product-image" style="height: 180px; object-fit: cover;">
+    {% else %}
+      <div class="placeholder-img">
+        <svg width="100%" height="180" viewBox="0 0 210 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="210" height="150" rx="16" fill="#f8f9fa" stroke="#e9ecef" stroke-width="1.5"/>
+          <path d="M105 60C97.268 60 91 66.268 91 74C91 81.732 97.268 88 105 88C112.732 88 119 81.732 119 74C119 66.268 112.732 60 105 60ZM105 86C98.373 86 93 80.627 93 74C93 67.373 98.373 62 105 62C111.627 62 117 67.373 117 74C117 80.627 111.627 86 105 86Z" fill="#adb5bd"/>
+          <path d="M105 64C99.486 64 95 68.486 95 74C95 79.514 99.486 84 105 84C110.514 84 115 79.514 115 74C115 68.486 110.514 64 105 64ZM105 82C100.589 82 97 78.411 97 74C97 69.589 100.589 66 105 66C109.411 66 113 69.589 113 74C113 78.411 109.411 82 105 82Z" fill="#adb5bd"/>
+          <circle cx="105" cy="74" r="3" fill="#adb5bd"/>
+          <text x="105" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">No Image</text>
+        </svg>
+      </div>
+    {% endif %}
+  </a>
+  <div class="card-body pb-2">
+    <h5 class="card-title product-title mb-2">{{ product.name }}</h5>
+    <div class="product-price mb-2">
+      {% if product.discount_price %}
+        <span class="text-muted text-decoration-line-through me-2">${{ product.price }}</span>
+        <span class="fw-bold text-danger">${{ product.discount_price }}</span>
+      {% else %}
+        <span class="fw-bold text-dark">${{ product.price }}</span>
+      {% endif %}
+    </div>
+  </div>
+  <div class="card-footer bg-white border-0 pt-0 d-flex justify-content-between align-items-center">
+    <form id="add-to-cart-form-{{ product.id }}" action="{% url 'cart:add_to_cart' product.id %}" method="post" class="me-2 mb-0">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-sm btn-outline-primary">Add to Cart</button>
+    </form>
+    <div id="add-to-cart-message-{{ product.id }}" style="display:none;" class="alert alert-success mt-2"></div>
+    {% if user.is_authenticated %}
+      {% if product.id in wishlist_product_ids %}
+        <button class="btn btn-outline-danger btn-sm wishlist-btn" title="In Wishlist" disabled>&#10084;</button>
+      {% else %}
+        <form action="{% url 'accounts:add_to_wishlist' product.id %}" method="post" style="display:inline;">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button type="submit" class="btn btn-outline-secondary btn-sm wishlist-btn" title="Add to Wishlist">&#9825;</button>
+        </form>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const form = document.getElementById('add-to-cart-form-{{ product.id }}');
+  const messageDiv = document.getElementById('add-to-cart-message-{{ product.id }}');
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const url = form.action;
+      const csrfToken = form.querySelector('[name=csrfmiddlewaretoken]').value;
+      fetch(url, {
+        method: 'POST',
+        headers: {
+          'X-CSRFToken': csrfToken,
+          'X-Requested-With': 'XMLHttpRequest'
+        }
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          messageDiv.textContent = 'Added to cart!';
+          messageDiv.style.display = 'block';
+          setTimeout(() => { messageDiv.style.display = 'none'; }, 2000);
+          const cartCount = document.getElementById('cart-count');
+          if (cartCount && data.cart_count !== undefined) {
+            cartCount.textContent = data.cart_count;
+          }
+        } else {
+          messageDiv.textContent = data.error || 'Could not add to cart.';
+          messageDiv.style.display = 'block';
+        }
+      })
+      .catch(() => {
+        messageDiv.textContent = 'Could not add to cart.';
+        messageDiv.style.display = 'block';
+      });
+    });
+  }
+});
+</script>
+{% endblock %}

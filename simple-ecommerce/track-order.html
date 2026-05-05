@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | Minimal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="background: var(--card-bg);">
+
+    <!-- Navigation -->
+    <nav style="background: white;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="index.html" class="logo">minimal.</a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Shop</a></li>
+                <li><a href="sale.html" style="color: #ff4757;">Sale</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="wishlist.html" title="Wishlist">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                </a>
+                <a href="profile.html" title="Profile">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </a>
+                <div class="cart-icon" id="cart-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <section style="padding: 100px 0;">
+        <div class="container">
+            <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <h1 style="font-size: 3rem; margin-bottom: 1.5rem;">Track your order.</h1>
+                <p style="color: var(--text-secondary); margin-bottom: 3rem;">Enter your order number and email to see the current status of your delivery.</p>
+                
+                <div style="background: white; padding: 3rem; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: left;">
+                    <form>
+                        <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">Order Number</label>
+                            <input type="text" placeholder="e.g. MIN-10293" style="width: 100%; padding: 1rem; border: 1px solid var(--border-color); border-radius: 4px; font-family: inherit;">
+                        </div>
+                        <div style="margin-bottom: 2rem;">
+                            <label style="display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">Email Address</label>
+                            <input type="email" placeholder="john@example.com" style="width: 100%; padding: 1rem; border: 1px solid var(--border-color); border-radius: 4px; font-family: inherit;">
+                        </div>
+                        <button class="btn" style="width: 100%; border: none; cursor: pointer;">Track Order</button>
+                    </form>
+                </div>
+
+                <div style="margin-top: 4rem; text-align: left;">
+                    <h3 style="margin-bottom: 1.5rem;">Tracking Steps</h3>
+                    <div style="display: flex; gap: 2rem; margin-bottom: 2rem;">
+                        <div style="width: 2px; background: #eee; position: relative;">
+                            <div style="position: absolute; top: 0; left: -9px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent);"></div>
+                            <div style="position: absolute; top: 80px; left: -9px; width: 20px; height: 20px; border-radius: 50%; background: #eee;"></div>
+                            <div style="position: absolute; top: 160px; left: -9px; width: 20px; height: 20px; border-radius: 50%; background: #eee;"></div>
+                        </div>
+                        <div>
+                            <div style="margin-bottom: 40px;">
+                                <p style="font-weight: 700;">Order Confirmed</p>
+                                <p style="color: var(--text-secondary); font-size: 0.9rem;">March 10, 2026 - 10:30 AM</p>
+                            </div>
+                            <div style="margin-bottom: 40px; color: #ccc;">
+                                <p style="font-weight: 700;">Shipped</p>
+                                <p style="font-size: 0.9rem;">Pending</p>
+                            </div>
+                            <div style="color: #ccc;">
+                                <p style="font-weight: 700;">Delivered</p>
+                                <p style="font-size: 0.9rem;">Pending</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: white;">
+        <div class="container">
+            <p>&copy; 2026 Minimal Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

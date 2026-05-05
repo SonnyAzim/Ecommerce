@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All | Minimal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="index.html" class="logo">minimal.</a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Shop</a></li>
+                <li><a href="sale.html" style="color: #ff4757;">Sale</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="wishlist.html" title="Wishlist">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                </a>
+                <a href="profile.html" title="Profile">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </a>
+                <div class="cart-icon" id="cart-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Header -->
+    <section style="padding: 60px 0; border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Shop All.</h1>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <p style="color: var(--text-secondary);">Showing 1–12 of 36 results</p>
+                <div>
+                    <span style="font-size: 0.8rem; margin-right: 1rem; color: var(--text-secondary);">Sort by:</span>
+                    <select class="sort-select">
+                        <option>Newest</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Popularity</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section style="padding: 60px 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 250px 1fr; gap: 4rem;">
+                
+                <!-- Sidebar Filters -->
+                <aside>
+                    <div class="filter-group">
+                        <span class="filter-title">Categories</span>
+                        <ul class="filter-list">
+                            <li>All Products</li>
+                            <li>Watches</li>
+                            <li>Furniture</li>
+                            <li>Accessories</li>
+                            <li>Lifestyle</li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-group">
+                        <span class="filter-title">Price Range</span>
+                        <ul class="filter-list">
+                            <li><div class="filter-checkbox"></div> $0 - $100</li>
+                            <li><div class="filter-checkbox"></div> $100 - $250</li>
+                            <li><div class="filter-checkbox"></div> $250 - $500</li>
+                            <li><div class="filter-checkbox"></div> $500+</li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-group">
+                        <span class="filter-title">Color</span>
+                        <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                            <div style="width: 24px; height: 24px; border-radius: 50%; background: #000; cursor: pointer; border: 2px solid white; outline: 1px solid #ddd;"></div>
+                            <div style="width: 24px; height: 24px; border-radius: 50%; background: #fff; cursor: pointer; border: 2px solid white; outline: 1px solid #ddd;"></div>
+                            <div style="width: 24px; height: 24px; border-radius: 50%; background: #757575; cursor: pointer; border: 2px solid white; outline: 1px solid #ddd;"></div>
+                            <div style="width: 24px; height: 24px; border-radius: 50%; background: #d4a373; cursor: pointer; border: 2px solid white; outline: 1px solid #ddd;"></div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Product Grid -->
+                <main>
+                    <div class="product-grid" style="grid-template-columns: repeat(3, 1fr);">
+                        
+                        <!-- Product 1 -->
+                        <div class="product-card">
+                            <a href="product-detail.html">
+                                <div class="product-image">
+                                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000&auto=format&fit=crop" alt="Minimalist Watch">
+                                </div>
+                            </a>
+                            <div class="product-info">
+                                <a href="product-detail.html"><h3>Chronos Series 01</h3></a>
+                                <p class="product-price">$249.00</p>
+                            </div>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000&auto=format&fit=crop" alt="Premium Headphones">
+                            </div>
+                            <div class="product-info">
+                                <h3>Aura Wireless ANC</h3>
+                                <p class="product-price">$399.00</p>
+                            </div>
+                        </div>
+
+                        <!-- Product 3 -->
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?q=80&w=1000&auto=format&fit=crop" alt="Mechanical Keyboard">
+                            </div>
+                            <div class="product-info">
+                                <h3>Tactile Pro Keyboard</h3>
+                                <p class="product-price">$189.00</p>
+                            </div>
+                        </div>
+
+                        <!-- Repeat/Additional Products -->
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=1000&auto=format&fit=crop" alt="Designer Tablet">
+                            </div>
+                            <div class="product-info">
+                                <h3>Slate Note Pro</h3>
+                                <p class="product-price">$599.00</p>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=1000&auto=format&fit=crop" alt="Sneakers">
+                            </div>
+                            <div class="product-info">
+                                <h3>Urban Runner 2.0</h3>
+                                <p class="product-price">$120.00</p>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1000&auto=format&fit=crop" alt="Desk Lamp">
+                            </div>
+                            <div class="product-info">
+                                <h3>Lumina Desk Lamp</h3>
+                                <p class="product-price">$85.00</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <a href="#" class="page-num active">1</a>
+                        <a href="#" class="page-num">2</a>
+                        <a href="#" class="page-num">3</a>
+                        <a href="#" class="page-num" style="border: none;">...</a>
+                        <a href="#" class="page-num">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </a>
+                    </div>
+                </main>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Minimal Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

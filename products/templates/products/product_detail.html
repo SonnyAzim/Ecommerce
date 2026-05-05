@@ -1,0 +1,286 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | Minimal{% endblock %}
+
+{% block content %}
+    <section style="padding: 100px 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 6rem; align-items: start;">
+                
+                <!-- Images -->
+                <div class="product-gallery">
+                    <div style="background: var(--card-bg); border-radius: 8px; overflow: hidden; margin-bottom: 2rem;">
+                        {% if product.images.all %}
+                        <img src="{{ product.images.first.image.url }}" style="width: 100%; height: auto; display: block;" id="main-image">
+                        {% else %}
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000&auto=format&fit=crop" style="width: 100%; height: auto; display: block;">
+                        {% endif %}
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+                        {% for img in product.images.all %}
+                        <div style="cursor: pointer; border-radius: 4px; overflow: hidden; border: 1px solid var(--border-color);">
+                            <img src="{{ img.image.url }}" style="width: 100%; height: auto;" onclick="document.getElementById('main-image').src=this.src">
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div class="product-details">
+                    <div style="margin-bottom: 3rem;">
+                        <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;">{{ product.category.name }}</p>
+                        <h1 style="font-size: 3rem; margin-bottom: 1rem;">{{ product.name }}</h1>
+                        <p style="font-size: 1.5rem; color: var(--text-primary); font-weight: 500;" id="price-container">
+                            {% if product.discount_price %}
+                            <span style="text-decoration: line-through; color: var(--text-secondary); margin-right: 1rem;">${{ product.price }}</span>
+                            <span style="color: #ff4757;">${{ product.discount_price }}</span>
+                            {% else %}
+                            ${{ product.price }}
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div style="margin-bottom: 3rem; color: var(--text-secondary); line-height: 1.8;">
+                        {{ product.description|safe }}
+                    </div>
+
+                    <form action="{% url 'cart:add_to_cart' product.id %}" method="POST" style="margin-bottom: 3rem;" id="add-to-cart-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="variant_id" id="variant-id-input">
+                        
+                        <!-- Variants -->
+                        {% if available_colors %}
+                        <div style="margin-bottom: 2rem;">
+                            <label style="display: block; font-size: 0.8rem; margin-bottom: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">Color</label>
+                            <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                                {% for color in available_colors %}
+                                <label style="cursor: pointer;" class="variant-label">
+                                    <input type="radio" name="color" value="{{ color }}" class="variant-selector color-selector" required style="display: none;">
+                                    <span style="display: inline-block; padding: 0.5rem 1.2rem; border: 1px solid var(--border-color); border-radius: 4px; font-size: 0.9rem; transition: var(--transition);">{{ color|title }}</span>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if available_sizes %}
+                        <div style="margin-bottom: 2.5rem;">
+                            <label style="display: block; font-size: 0.8rem; margin-bottom: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">Size</label>
+                            <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                                {% for size in available_sizes %}
+                                <label style="cursor: pointer;" class="variant-label">
+                                    <input type="radio" name="size" value="{{ size }}" class="variant-selector size-selector" required style="display: none;">
+                                    <span style="display: inline-block; width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color); border-radius: 4px; font-size: 0.9rem; transition: var(--transition);">{{ size }}</span>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                            <div style="flex: 1;">
+                                <label style="display: block; font-size: 0.8rem; margin-bottom: 0.5rem; color: var(--text-secondary);">Quantity</label>
+                                <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" id="quantity-input" style="width: 100%; padding: 1rem; border: 1px solid var(--border-color); border-radius: 4px; font-family: inherit;">
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                            <button type="submit" class="btn" style="flex: 1; padding: 1.2rem; font-size: 1.1rem;" id="add-btn">Add to Cart</button>
+                            <button type="button" id="wishlist-toggle" data-product-id="{{ product.id }}" class="{% if product.id in wishlist_product_ids %}active{% endif %}" style="background: none; border: 1px solid var(--border-color); border-radius: 4px; width: 60px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="heart-icon"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 2rem;">
+                        <details style="margin-bottom: 1rem;">
+                            <summary style="cursor: pointer; font-weight: 500; padding: 1rem 0;">Sustainability & Ethics</summary>
+                            <p style="padding: 1rem 0; color: var(--text-secondary); font-size: 0.9rem;">We believe in radical transparency. This product was made using 100% recycled materials in a carbon-neutral facility.</p>
+                        </details>
+                        <details>
+                            <summary style="cursor: pointer; font-weight: 500; padding: 1rem 0;">Shipping & Returns</summary>
+                            <p style="padding: 1rem 0; color: var(--text-secondary); font-size: 0.9rem;">Free express shipping on orders over $150. Easy 30-day returns.</p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if recommendations %}
+    <section style="padding: 100px 0; background: var(--card-bg);">
+        <div class="container">
+            <h2 style="font-size: 2rem; margin-bottom: 4rem; text-align: center;">You May Also Like</h2>
+            <div class="product-grid">
+                {% for rel in recommendations %}
+                <div class="product-card" style="background: white; padding: 1rem; border-radius: 8px;">
+                    <a href="{% url 'products:product_detail' rel.slug %}">
+                        <div class="product-image">
+                            {% if rel.images.all %}
+                            <img src="{{ rel.images.first.image.url }}" alt="{{ rel.name }}">
+                            {% else %}
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000&auto=format&fit=crop" alt="{{ rel.name }}">
+                            {% endif %}
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <a href="{% url 'products:product_detail' rel.slug %}"><h3>{{ rel.name }}</h3></a>
+                        <p class="product-price">${{ rel.price }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+{% endblock %}
+
+{% block extra_head %}
+<style>
+    .variant-selector:checked + span {
+        border-color: var(--text-primary) !important;
+        background: var(--text-primary);
+        color: white;
+    }
+    .variant-label.disabled {
+        opacity: 0.3;
+        pointer-events: none;
+        text-decoration: line-through;
+    }
+    .btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+    #wishlist-toggle.active {
+        background: #fff0f0 !important;
+        border-color: #ff4757 !important;
+    }
+    #wishlist-toggle.active svg {
+        fill: #ff4757;
+        stroke: #ff4757;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const variants = JSON.parse('{{ variants|safe }}');
+        const variantIdInput = document.getElementById('variant-id-input');
+        const colorSelectors = document.querySelectorAll('.color-selector');
+        const sizeSelectors = document.querySelectorAll('.size-selector');
+        const addBtn = document.getElementById('add-btn');
+        const quantityInput = document.getElementById('quantity-input');
+
+        const basePrice = "{{ product.price }}";
+        const baseDiscountPrice = "{{ product.discount_price|default:'' }}";
+        const baseStock = "{{ product.stock }}";
+
+        function updateVariant() {
+            let selectedColor = document.querySelector('.color-selector:checked')?.value;
+            let selectedSize = document.querySelector('.size-selector:checked')?.value;
+
+            console.log('[Variant Selection] Color:', selectedColor, 'Size:', selectedSize);
+
+            // 1. Filter sizes available for the selected color
+            if (selectedColor) {
+                const availableSizes = variants.filter(v => v.color === selectedColor).map(v => v.size);
+                sizeSelectors.forEach(s => {
+                    const label = s.closest('.variant-label');
+                    if (availableSizes.includes(s.value)) {
+                        label.classList.remove('disabled');
+                    } else {
+                        label.classList.add('disabled');
+                        if (s.checked) {
+                            s.checked = false;
+                            selectedSize = null;
+                        }
+                    }
+                });
+            }
+
+            // 2. Filter colors available for the selected size
+            if (selectedSize) {
+                const availableColors = variants.filter(v => v.size === selectedSize).map(v => v.color);
+                colorSelectors.forEach(s => {
+                    const label = s.closest('.variant-label');
+                    if (availableColors.includes(s.value)) {
+                        label.classList.remove('disabled');
+                    } else {
+                        label.classList.add('disabled');
+                        if (s.checked) {
+                            s.checked = false;
+                            selectedColor = null;
+                        }
+                    }
+                });
+            }
+
+            // 3. Find matching variant and update UI
+            if (variants.length === 0) {
+                // Simple product without variants
+                variantIdInput.value = '';
+                addBtn.disabled = false;
+                addBtn.textContent = 'Add to Cart';
+                if (quantityInput) quantityInput.max = baseStock;
+                return;
+            }
+
+            const match = variants.find(v => v.color === selectedColor && v.size === selectedSize);
+            console.log('[Variant Selection] Match Found:', match);
+            
+            if (match) {
+                variantIdInput.value = match.id;
+                addBtn.disabled = match.stock === 0;
+                addBtn.textContent = match.stock > 0 ? 'Add to Cart' : 'Out of Stock';
+                if (quantityInput) {
+                    quantityInput.max = match.stock;
+                    if (parseInt(quantityInput.value) > match.stock) {
+                        quantityInput.value = match.stock;
+                    }
+                }
+                
+                // Update Price Display
+                let priceHtml = '';
+                if (match.discount_price && match.discount_price !== 'None' && match.discount_price !== '') {
+                    priceHtml = `
+                        <span style="text-decoration: line-through; color: var(--text-secondary); margin-right: 1rem;">$${match.price}</span>
+                        <span style="color: #ff4757;">$${match.discount_price}</span>
+                    `;
+                } else {
+                    priceHtml = `$${match.price}`;
+                }
+                priceContainer.innerHTML = priceHtml;
+
+                if (match.image) {
+                    const mainImage = document.getElementById('main-image');
+                    if (mainImage) mainImage.src = match.image;
+                }
+            } else {
+                variantIdInput.value = '';
+                addBtn.disabled = true;
+                addBtn.textContent = (selectedColor && selectedSize) ? 'Unavailable' : 'Select Options';
+                if (quantityInput) quantityInput.max = 0;
+                
+                // Reset to default product price
+                let defaultPriceHtml = '';
+                if (baseDiscountPrice && baseDiscountPrice !== 'None' && baseDiscountPrice !== '') {
+                    defaultPriceHtml = `
+                        <span style="text-decoration: line-through; color: var(--text-secondary); margin-right: 1rem;">$${basePrice}</span>
+                        <span style="color: #ff4757;">$${baseDiscountPrice}</span>
+                    `;
+                } else {
+                    defaultPriceHtml = `$${basePrice}`;
+                }
+                priceContainer.innerHTML = defaultPriceHtml;
+            }
+        }
+
+        colorSelectors.forEach(s => s.addEventListener('change', updateVariant));
+        sizeSelectors.forEach(s => s.addEventListener('change', updateVariant));
+        
+        // Initial state
+        updateVariant();
+    });
+</script>
+{% endblock %}

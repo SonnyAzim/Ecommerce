@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shop | Minimal{% endblock %}
+
+{% block content %}
+    <!-- Header -->
+    <header style="padding: 80px 0 40px; text-align: center; background: var(--card-bg);">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Shop.</h1>
+            <p style="color: var(--text-secondary);">Browse our full collection of premium essentials.</p>
+        </div>
+    </header>
+
+    <!-- Products -->
+    <section class="products-section" style="padding: 80px 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 250px 1fr; gap: 4rem;">
+                
+                <!-- Sidebar -->
+                <aside>
+                    <div style="margin-bottom: 3rem;">
+                        <h4 style="margin-bottom: 1.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Categories</h4>
+                        <ul style="list-style: none; line-height: 2.5; font-size: 0.9rem;">
+                            <li><a href="{% url 'products:shop' %}" style="{% if not category %}font-weight: 700; color: var(--text-primary);{% else %}color: var(--text-secondary);{% endif %}">All Essentials</a></li>
+                            {% for cat in categories %}
+                            <li><a href="{% url 'products:category' cat.slug %}" style="{% if category.slug == cat.slug %}font-weight: 700; color: var(--text-primary);{% else %}color: var(--text-secondary);{% endif %}">{{ cat.name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <div style="margin-bottom: 3rem;">
+                        <h4 style="margin-bottom: 1.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Colors</h4>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            {% for color in all_colors %}
+                            <a href="?color={{ color }}" style="width: 25px; height: 25px; border-radius: 50%; background: {{ color }}; border: 1px solid var(--border-color); display: block;" title="{{ color|title }}"></a>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 3rem;">
+                        <h4 style="margin-bottom: 1.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Sizes</h4>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            {% for size in all_sizes %}
+                            <a href="?size={{ size }}" style="padding: 0.4rem 0.8rem; border: 1px solid var(--border-color); border-radius: 4px; font-size: 0.75rem; color: var(--text-secondary);">{{ size }}</a>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 style="margin-bottom: 1.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Sort By</h4>
+                        <select onchange="location = this.value;" style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 4px; font-family: inherit;">
+                            <option value="?sort=newest">Newest</option>
+                            <option value="?sort=price_low">Price: Low to High</option>
+                            <option value="?sort=price_high">Price: High to Low</option>
+                        </select>
+                    </div>
+                </aside>
+
+                <!-- Grid -->
+                <div>
+                    <div class="product-grid">
+                        {% for product in products %}
+                        <div class="product-card" style="position: relative;">
+                            <button type="button" class="wishlist-toggle-mini {% if product.id in wishlist_product_ids %}active{% endif %}" data-product-id="{{ product.id }}" style="position: absolute; top: 1rem; right: 1rem; z-index: 10; background: white; border: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: var(--transition);">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                            </button>
+                            <a href="{% url 'products:product_detail' product.slug %}">
+                                <div class="product-image">
+                                    {% if product.images.all %}
+                                    <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}">
+                                    {% else %}
+                                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000&auto=format&fit=crop" alt="{{ product.name }}">
+                                    {% endif %}
+                                </div>
+                            </a>
+                            <div class="product-info">
+                                <a href="{% url 'products:product_detail' product.slug %}"><h3>{{ product.name }}</h3></a>
+                                <p class="product-price">${{ product.price }}</p>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 100px 0; color: var(--text-secondary);">
+                            No products found in this category.
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Pagination -->
+                    {% if page_obj.has_other_pages %}
+                    <div class="pagination" style="margin-top: 5rem; justify-content: center;">
+                        {% if page_obj.has_previous %}
+                        <a href="?page={{ page_obj.previous_page_number }}" class="page-num">Prev</a>
+                        {% endif %}
+                        
+                        <span class="page-num active">{{ page_obj.number }}</span>
+                        
+                        {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}" class="page-num">Next</a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

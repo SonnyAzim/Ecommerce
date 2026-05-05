@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Exclusive Vault</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body style="background: var(--primary); color: var(--text-main); font-family: 'Inter', sans-serif;">
+    <div class="cursor"></div>
+    
+    <nav style="padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center;">
+        <a href="index.html" style="font-weight: 600; font-size: 1.2rem; letter-spacing: 2px; text-decoration: none; color: inherit;">EXCLUSIVE.</a>
+        <a href="index.html" style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); text-decoration: none;">Return to Store</a>
+    </nav>
+
+    <main class="container" style="padding-top: 4rem;">
+        <div style="display: grid; grid-template-columns: 1fr 400px; gap: 4rem;">
+            
+            <!-- Shipping Info -->
+            <div class="reveal">
+                <h1 style="font-size: 3rem; margin-bottom: 3rem;">Concierge <br> <span class="gold-text">Details.</span></h1>
+                
+                <form id="checkout-form" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div style="grid-column: span 2;">
+                        <label style="display: block; font-size: 0.7rem; letter-spacing: 2px; margin-bottom: 0.5rem; color: var(--accent);">Full Name</label>
+                        <input type="text" required style="width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--glass-border); padding: 1rem 0; color: white; font-family: inherit; font-size: 1.1rem; outline: none;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.7rem; letter-spacing: 2px; margin-bottom: 0.5rem; color: var(--accent);">Email</label>
+                        <input type="email" required style="width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--glass-border); padding: 1rem 0; color: white; font-family: inherit; font-size: 1.1rem; outline: none;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.7rem; letter-spacing: 2px; margin-bottom: 0.5rem; color: var(--accent);">Phone</label>
+                        <input type="tel" required style="width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--glass-border); padding: 1rem 0; color: white; font-family: inherit; font-size: 1.1rem; outline: none;">
+                    </div>
+                    <div style="grid-column: span 2;">
+                        <label style="display: block; font-size: 0.7rem; letter-spacing: 2px; margin-bottom: 0.5rem; color: var(--accent);">Shipping Destination</label>
+                        <input type="text" required style="width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--glass-border); padding: 1rem 0; color: white; font-family: inherit; font-size: 1.1rem; outline: none;">
+                    </div>
+                    
+                    <div style="grid-column: span 2; margin-top: 2rem;">
+                        <button type="submit" class="btn-exclusive" style="width: 100%;">Process Acquisition</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Summary -->
+            <div class="reveal" style="background: var(--glass); border: 1px solid var(--glass-border); padding: 3rem; height: fit-content; position: sticky; top: 4rem;">
+                <h3 style="font-weight: 300; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 2rem;">The Vault</h3>
+                <div id="checkout-items">
+                    <!-- JS Inject -->
+                </div>
+                <div style="border-top: 1px solid var(--glass-border); margin-top: 2rem; padding-top: 2rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; color: var(--text-dim);">
+                        <span>Subtotal</span>
+                        <span id="subtotal">$0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 2rem; font-size: 1.5rem; color: var(--accent);">
+                        <span>Total</span>
+                        <span id="total">$0</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="notification" id="notification">Acquisition Processing...</div>
+
+    <script type="module">
+        import { eliteProducts } from './products.js';
+        
+        // Custom Cursor Logic
+        const cursor = document.querySelector('.cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Load Cart from LocalStorage
+        const cart = JSON.parse(localStorage.getItem('exclusive_cart') || '[]');
+        const container = document.getElementById('checkout-items');
+        const subtotalEl = document.getElementById('subtotal');
+        const totalEl = document.getElementById('total');
+
+        const renderCheckout = () => {
+            container.innerHTML = cart.map(item => `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                    <span style="font-weight: 300; font-size: 0.9rem;">${item.name}</span>
+                    <span style="color: var(--accent);">$${item.price.toLocaleString()}</span>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            subtotalEl.innerText = `$${total.toLocaleString()}`;
+            totalEl.innerText = `$${total.toLocaleString()}`;
+        };
+
+        renderCheckout();
+
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const notification = document.getElementById('notification');
+            notification.innerText = "Acquisition Authorized. Welcome to The Circle.";
+            notification.classList.add('active');
+            
+            setTimeout(() => {
+                localStorage.removeItem('exclusive_cart');
+                window.location.href = 'success.html';
+            }, 2000);
+        });
+
+        // Reveal animations
+        setTimeout(() => {
+            document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+        }, 100);
+    </script>
+</body>
+</html>

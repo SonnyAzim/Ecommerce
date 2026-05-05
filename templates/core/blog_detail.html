@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-lg p-4" style="border-radius: 16px;">
+        {% if post.image %}
+          <img src="{{ post.image.url }}" class="card-img-top mb-3" alt="{{ post.title }}" style="max-height: 320px; object-fit: cover; border-radius: 12px;">
+        {% endif %}
+        <h1 class="fw-bold text-gradient-primary mb-2">{{ post.title }}</h1>
+        <div class="mb-3 text-muted small">{{ post.published_at|date:"F j, Y" }}</div>
+        <div class="blog-content">{{ post.content|safe }}</div>
+      </div>
+      <div class="mt-4">
+        <a href="{% url 'core:blog_list' %}" class="btn btn-outline-secondary btn-sm">&larr; Back to Blog</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} 

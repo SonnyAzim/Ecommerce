@@ -1,0 +1,18 @@
+{% extends "admin/change_list.html" %}
+{% block object-tools-items %}
+  {{ block.super }}
+  <li>
+    <a href="{{ custom_upload_link }}" class="addlink" title="Use this when you want to crop the banner image before saving. Recommended for homepage banners or images that must fit a specific aspect ratio.">
+      <span style="vertical-align: middle; margin-right: 8px;">&#128247;</span> Secure Banner Upload (Cropper.js)
+    </a>
+  </li>
+  <script>
+    // Add tooltip to the default Add banner link
+    document.addEventListener('DOMContentLoaded', function() {
+      var addLink = document.querySelector('.object-tools .addlink');
+      if (addLink && !addLink.title) {
+        addLink.title = 'Use this for quick uploads when cropping is not needed.';
+      }
+    });
+  </script>
+{% endblock %} 

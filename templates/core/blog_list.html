@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Blog{% endblock %}
+{% block content %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h1 class="mb-4 fw-bold text-gradient-primary">Blog & News</h1>
+      {% if posts %}
+        {% for post in posts %}
+        <div class="card mb-4 border-0 shadow-sm blog-card">
+          {% if post.image %}
+            <img src="{{ post.image.url }}" class="card-img-top" alt="{{ post.title }}" style="max-height: 260px; object-fit: cover; border-radius: 12px 12px 0 0;">
+          {% endif %}
+          <div class="card-body">
+            <h3 class="card-title mb-2"><a href="{% url 'core:blog_detail' slug=post.slug %}" class="text-decoration-none text-dark">{{ post.title }}</a></h3>
+            <div class="mb-2 text-muted small">{{ post.published_at|date:"F j, Y" }}</div>
+            <div class="card-text mb-2">{{ post.content|truncatewords_html:40|safe }}</div>
+            <a href="{% url 'core:blog_detail' slug=post.slug %}" class="btn btn-gradient-cart btn-sm">Read More</a>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="alert alert-info">No blog posts found.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %} 

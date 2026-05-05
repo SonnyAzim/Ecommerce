@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authorized | Exclusive Vault</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body style="background: var(--primary); color: var(--text-main); font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; overflow: hidden;">
+    <div class="cursor"></div>
+    
+    <div class="reveal" style="text-align: center;">
+        <div style="width: 100px; height: 100px; border: 1px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 3rem;">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5"><path d="M20 6 9 17l-5-5"></path></svg>
+        </div>
+        <h1 style="font-size: 4rem; margin-bottom: 1.5rem;">Acquisition <br> <span class="gold-text">Authorized.</span></h1>
+        <p style="color: var(--text-dim); margin-bottom: 4rem; letter-spacing: 2px; text-transform: uppercase;">Welcome to the inner circle.</p>
+        <a href="index.html" class="btn-exclusive">Return to Vault</a>
+    </div>
+
+    <script type="module">
+        const cursor = document.querySelector('.cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        
+        setTimeout(() => {
+            document.querySelector('.reveal').classList.add('active');
+        }, 100);
+    </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | Minimal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <a href="index.html" class="logo">minimal.</a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Shop</a></li>
+                <li><a href="about.html">Stories</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="cart-icon" id="cart-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" style="padding: 150px 0 80px;">
+        <div class="container">
+            <h1 style="font-size: 5rem;">Beauty in simplicity.</h1>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <section style="padding-bottom: 150px;">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000&auto=format&fit=crop" alt="Minimal Office" style="width: 100%; border-radius: 8px; margin-bottom: 4rem;">
+                
+                <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">Our Philosophy</h2>
+                <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 2rem;">We believe that the objects you surround yourself with should serve a purpose and bring joy through their design. In a world of constant noise and clutter, we curate essentials that embody the "less but better" philosophy.</p>
+                <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 2rem;">Founded in 2024, Minimal started as a small design studio focused on high-quality materials and honest craftsmanship. Today, we work with artisans around the globe to bring you products that are built to last a lifetime.</p>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 5rem;">
+                    <div>
+                        <h3 style="margin-bottom: 1rem;">Quality First</h3>
+                        <p style="color: var(--text-secondary);">We source only the finest materials, from Italian leather to surgical-grade steel, ensuring every piece meets our rigorous standards.</p>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 1rem;">Ethical Craft</h3>
+                        <p style="color: var(--text-secondary);">Transparency is at our core. We partner with ethical workshops that prioritize fair wages and sustainable practices.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Minimal Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <span class="close-cart" id="close-cart">&times;</span>
+        </div>
+        <div class="cart-items">
+            <p style="text-align: center; color: var(--text-secondary); margin-top: 2rem;">Your cart is empty.</p>
+        </div>
+        <div class="cart-total">
+            <div class="total-row">
+                <span>Total</span>
+                <span>$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn" style="width: 100%; text-align: center;">Checkout</a>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+</html>

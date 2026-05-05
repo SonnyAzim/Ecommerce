@@ -1,0 +1,104 @@
+<nav class="sticky-navbar navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+  <div class="container-fluid px-4 px-lg-5">
+    <a class="navbar-brand fw-bold fs-3" href="/" style="font-family: var(--font-sans);">COZA <span style="font-weight: 400;">STORE</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
+        <li class="nav-item"><a class="nav-link text-uppercase" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link text-uppercase" href="{% url 'products:shop' %}">Shop</a></li>
+        <li class="nav-item"><a class="nav-link text-uppercase fw-bold text-danger" href="{% url 'products:sales' %}">Sales</a></li>
+        <li class="nav-item"><a class="nav-link text-uppercase" href="/about/">About</a></li>
+        <li class="nav-item"><a class="nav-link text-uppercase" href="/contact/">Contact</a></li>
+        <li class="nav-item"><a class="nav-link text-uppercase" href="{% url 'blog:blog_list' %}">Blog</a></li>
+      </ul>
+      
+      <div class="d-flex align-items-center gap-3">
+        <!-- Search Icon -->
+        <a href="{% url 'search:product_search' %}" class="text-dark fs-5 nav-icon-hover"><i class="bi bi-search"></i></a>
+        
+        <!-- Cart Icon -->
+        <a href="/cart/" class="text-dark fs-5 position-relative nav-icon-hover">
+          <i class="bi bi-cart3"></i>
+          <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary" style="font-size: 0.65rem; padding: 0.25em 0.5em;">
+            {% if cart.items.count > 9 %}9+{% else %}{{ cart.items.count|default:0 }}{% endif %}
+          </span>
+        </a>
+        
+        <!-- Wishlist Icon -->
+        <a href="{% url 'accounts:wishlist' %}" class="text-dark fs-5 nav-icon-hover"><i class="bi bi-heart"></i></a>
+
+        <!-- User Dropdown -->
+        {% if user.is_authenticated %}
+        <div class="dropdown">
+          <a class="text-dark fs-5 nav-icon-hover dropdown-toggle" href="#" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-3" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item py-2" href="{% url 'accounts:profile' %}">Profile</a></li>
+            <li><a class="dropdown-item py-2" href="{% url 'accounts:dashboard' %}">Dashboard</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <form action="{% url 'accounts:logout' %}" method="post" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="dropdown-item py-2">Logout</button>
+              </form>
+            </li>
+          </ul>
+        </div>
+        {% else %}
+        <a href="{% url 'accounts:login' %}" class="text-dark fs-5 nav-icon-hover"><i class="bi bi-box-arrow-in-right"></i></a>
+        {% endif %}
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="btn btn-link text-dark p-0 fs-5 nav-icon-hover text-decoration-none" aria-label="Toggle dark mode">
+          <i id="theme-toggle-icon" class="bi bi-moon"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+<style>
+.sticky-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  background: var(--surface-color) !important;
+  transition: var(--transition);
+  border-bottom: 1px solid var(--border-color);
+}
+.sticky-navbar .navbar-brand {
+  color: var(--text-primary) !important;
+}
+.sticky-navbar .nav-link {
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--text-primary) !important;
+  transition: var(--transition);
+  position: relative;
+}
+.sticky-navbar .nav-link:hover {
+  color: var(--accent-color) !important;
+}
+.nav-icon-hover {
+  color: var(--text-primary) !important;
+  transition: var(--transition);
+}
+.nav-icon-hover:hover {
+  color: var(--accent-color) !important;
+}
+.dropdown-menu {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+}
+.dropdown-item {
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+.dropdown-item:hover {
+  background: var(--bg-color);
+  color: var(--accent-color);
+}
+</style>

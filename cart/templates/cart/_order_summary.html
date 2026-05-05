@@ -1,0 +1,127 @@
+<div class="card border-0 shadow-sm">
+  <div class="card-header bg-transparent border-0 p-4" style="background: var(--gradient-secondary);">
+    <h4 class="mb-0 text-white">
+      <i class="bi bi-receipt me-2"></i>Order Summary
+    </h4>
+  </div>
+  <div class="card-body p-4">
+    <!-- Summary Items -->
+    <div class="summary-item d-flex justify-content-between mb-3">
+      <span class="text-muted">Subtotal</span>
+      <span class="fw-semibold">${{ total|floatformat:2 }}</span>
+    </div>
+    <!-- Shipping Options -->
+    <div class="mb-4">
+      <h6 class="fw-semibold mb-3 text-gradient-secondary">Shipping Options</h6>
+      {% if show_shipping_form %}
+      <form method="post" action="" id="shippingForm" class="ajax-shipping-form">
+        {% csrf_token %}
+        <div class="form-check mb-2">
+          <input type="radio" name="shipping" id="shipping1" value="shipping1" {% if shipping_option == 'shipping1' %}checked{% endif %} {% if total_after_discount >= 300 %}disabled{% endif %}>
+          <label class="form-check-label" for="shipping1">
+            <div class="d-flex justify-content-between">
+              <span>Standard Delivery</span>
+              <span class="text-muted">$4.99</span>
+            </div>
+          </label>
+        </div>
+        <div class="form-check mb-2">
+          <input type="radio" name="shipping" id="shipping2" value="shipping2" {% if shipping_option == 'shipping2' %}checked{% endif %} {% if total_after_discount >= 300 %}disabled{% endif %}>
+          <label class="form-check-label" for="shipping2">
+            <div class="d-flex justify-content-between">
+              <span>Express Delivery</span>
+              <span class="text-muted">$12.99</span>
+            </div>
+          </label>
+        </div>
+        <div class="form-check">
+          <input type="radio" name="shipping" id="shipping3" value="shipping3" {% if shipping_option == 'shipping3' or total_after_discount >= 300 %}checked{% endif %} {% if total_after_discount < 300 %}disabled{% endif %}>
+          <label class="form-check-label" for="shipping3">
+            <div class="d-flex justify-content-between">
+              <span>Free Shipping</span>
+              <span class="text-success">$0.00</span>
+            </div>
+            <small class="text-muted">Orders over $300</small>
+          </label>
+        </div>
+      </form>
+      {% else %}
+      <div class="summary-item d-flex justify-content-between mb-3">
+        <span class="fw-semibold">
+          {% if shipping_option == 'shipping1' %}
+            <i class="bi bi-truck"></i> Standard Delivery
+          {% elif shipping_option == 'shipping2' %}
+            <i class="bi bi-lightning-charge"></i> Express Delivery
+          {% elif shipping_option == 'shipping3' %}
+            <i class="bi bi-gift"></i> Free Shipping
+          {% else %}
+            Shipping
+          {% endif %}
+        </span>
+        <span class="fw-semibold">
+          {% if shipping_option == 'shipping1' %}
+            $4.99
+          {% elif shipping_option == 'shipping2' %}
+            $12.99
+          {% elif shipping_option == 'shipping3' %}
+            $0.00
+          {% else %}
+            ${{ shipping|floatformat:2 }}
+          {% endif %}
+        </span>
+      </div>
+      {% endif %}
+    </div>
+    <!-- Final Summary -->
+    <div class="summary-item d-flex justify-content-between mb-2">
+      <span class="text-muted">Shipping</span>
+      <span>${{ shipping|floatformat:2 }}</span>
+    </div>
+    <div class="summary-item d-flex justify-content-between mb-2">
+      <span class="text-muted">Tax</span>
+      <span>${{ tax|floatformat:2 }}</span>
+    </div>
+    {% if discount > 0 %}
+    <div class="summary-item d-flex justify-content-between mb-3">
+      <span class="text-success">Discount</span>
+      <span class="text-success">-${{ discount|floatformat:2 }}</span>
+    </div>
+    {% endif %}
+    <hr>
+    <div class="summary-item d-flex justify-content-between mb-4">
+      <span class="fw-bold fs-5">Total</span>
+      <span class="fw-bold fs-5 text-gradient-primary" id="orderTotal">${{ backend_total|floatformat:2 }}</span>
+    </div>
+    <!-- Action Buttons -->
+    {% if not hide_checkout_btn %}
+    <a href="{% url 'checkout:checkout' %}" class="btn btn-gradient-cart stylish-checkout-btn w-100 mb-2 fw-bold fs-5 py-3">
+      <i class="bi bi-credit-card me-2"></i>Proceed to Checkout
+    </a>
+    {% endif %}
+    <a href="{% url 'products:shop' %}" class="btn btn-outline-primary w-100">
+      <i class="bi bi-arrow-left me-2"></i>Continue Shopping
+    </a>
+  </div>
+</div> 
+<style>
+.stylish-checkout-btn {
+  background: linear-gradient(90deg, #ff5858 0%, #f09819 100%) !important;
+  color: #fff !important;
+  border: none;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 24px 0 rgba(255, 88, 88, 0.18);
+  font-size: 1.25rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.03em;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.stylish-checkout-btn:hover, .stylish-checkout-btn:focus {
+  background: linear-gradient(90deg, #f09819 0%, #ff5858 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 32px 0 rgba(255, 88, 88, 0.28);
+  transform: translateY(-2px) scale(1.04);
+  text-decoration: none;
+}
+</style> 

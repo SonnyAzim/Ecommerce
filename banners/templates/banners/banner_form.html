@@ -1,0 +1,117 @@
+<style>
+.secure-upload-card {
+  max-width: 540px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 32px #ff585822, 0 1.5px 6px #f0981911;
+  padding: 2.5rem 2rem 2rem 2rem;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.secure-upload-card h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(90deg, #ff5858 0%, #f09819 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.secure-upload-card p {
+  color: #444;
+  margin-bottom: 1.5rem;
+}
+.secure-upload-card label {
+  font-weight: 600;
+  margin-top: 1rem;
+  display: block;
+}
+.secure-upload-card input[type="text"],
+.secure-upload-card input[type="file"],
+.secure-upload-card input[type="url"],
+.secure-upload-card input[type="number"],
+.secure-upload-card input[type="date"],
+.secure-upload-card textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+.secure-upload-card .crop-btn, .secure-upload-card button[type="submit"] {
+  background: linear-gradient(90deg, #ff5858 0%, #f09819 100%);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 22px;
+  font-size: 1.1em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px #ff585822;
+  margin-right: 10px;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.secure-upload-card .crop-btn:hover, .secure-upload-card button[type="submit"]:hover {
+  background: linear-gradient(90deg, #f09819 0%, #ff5858 100%);
+  box-shadow: 0 4px 24px #ff585822;
+}
+.secure-upload-card img#preview {
+  display: block;
+  margin: 0 auto 1.2rem auto;
+  max-width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px #0001;
+}
+</style>
+<div class="secure-upload-card">
+  <h2><span style="vertical-align: middle; margin-right: 8px;">&#128247;</span> Secure Banner Upload</h2>
+  <p>Upload and crop a new banner image. Only staff users can access this page.</p>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.title.label_tag }} {{ form.title }}<br>
+    {{ form.message.label_tag }} {{ form.message }}<br>
+    <label for="id_image">Image:</label>
+    <input type="file" name="image" id="id_image" accept="image/*"><br>
+    {{ form.link.label_tag }} {{ form.link }}<br>
+    {{ form.active.label_tag }} {{ form.active }}<br>
+    {{ form.start_date.label_tag }} {{ form.start_date }}<br>
+    {{ form.end_date.label_tag }} {{ form.end_date }}<br>
+    {{ form.order.label_tag }} {{ form.order }}<br>
+    <img id="preview" style="max-width: 100%; display: none;">
+    <button type="button" id="cropBtn" class="crop-btn" style="display: none;">Crop & Use</button>
+    <button type="submit">Submit</button>
+  </form>
+</div>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+<script>
+let cropper;
+const imageInput = document.getElementById('id_image');
+const preview = document.getElementById('preview');
+const cropBtn = document.getElementById('cropBtn');
+
+imageInput.addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (file) {
+    const url = URL.createObjectURL(file);
+    preview.src = url;
+    preview.style.display = 'block';
+    cropBtn.style.display = 'inline-block';
+    if (cropper) cropper.destroy();
+    cropper = new Cropper(preview, { aspectRatio: 3/1 });
+  }
+});
+
+cropBtn.addEventListener('click', function() {
+  if (cropper) {
+    cropper.getCroppedCanvas({ width: 1200, height: 400 }).toBlob(function(blob) {
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(new File([blob], imageInput.files[0].name, {type: blob.type}));
+      imageInput.files = dataTransfer.files;
+      alert('Cropped! Now click Submit to upload.');
+    });
+  }
+});
+</script> 

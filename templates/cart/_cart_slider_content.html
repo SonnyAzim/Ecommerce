@@ -1,0 +1,41 @@
+{% load static %}
+<div class="cart-header">
+    <h2>Your Cart</h2>
+    <span class="close-cart" id="close-cart">&times;</span>
+</div>
+<div class="cart-items">
+    {% if cart.items.exists %}
+        {% for item in cart.items.all %}
+        <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+            {% if item.product.images.all %}
+            <img src="{{ item.product.images.first.image.url }}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px;">
+            {% else %}
+            <div style="width: 60px; height: 60px; background: var(--card-bg); border-radius: 4px;"></div>
+            {% endif %}
+            <div style="flex: 1;">
+                <h4 style="font-size: 0.9rem; margin-bottom: 0.2rem;">{{ item.product.name }}</h4>
+                {% if item.variant %}
+                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.2rem;">{{ item.variant.color|title }} / {{ item.variant.size }}</p>
+                {% endif %}
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">{{ item.quantity }} &times; ${{ item.get_item_price }}</p>
+            </div>
+            <form action="{% url 'cart:remove_cart_item' item.id %}" method="post" class="ajax-remove-form">
+                {% csrf_token %}
+                <button type="submit" style="background: none; border: none; color: #ff4757; cursor: pointer;">&times;</button>
+            </form>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align: center; color: var(--text-secondary); margin-top: 2rem;">Your cart is empty.</p>
+    {% endif %}
+</div>
+{% if cart.items.exists %}
+<div class="cart-total">
+    <div class="total-row">
+        <span>Total</span>
+        <span>${{ cart.get_total_price }}</span>
+    </div>
+    <a href="{% url 'cart:cart' %}" class="btn" style="width: 100%; text-align: center; display: block; margin-bottom: 0.5rem; background: var(--text-primary); color: white;">View Cart</a>
+    <a href="{% url 'checkout:checkout' %}" class="btn" style="width: 100%; text-align: center; display: block;">Checkout</a>
+</div>
+{% endif %}

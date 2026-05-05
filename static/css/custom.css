@@ -1,0 +1,160 @@
+/* User Provided Product Card Design */
+@import url('https://fonts.googleapis.com/css?family=Roboto:400,500,700');
+
+.custom-product-card {
+    width: 100%;
+    position: relative;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    background: #fff;
+    border-radius: 0;
+    font-family: 'Roboto', sans-serif;
+    transition: all 0.3s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.custom-product-card:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.custom-product-card .badge {
+    position: absolute;
+    left: 0;
+    top: 20px;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 700;
+    background: #ff0000;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 0;
+    z-index: 10;
+}
+
+.custom-product-card .product-tumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 320px;
+    padding: 20px;
+    background: #f0f0f0;
+    overflow: hidden;
+}
+
+.custom-product-card .product-tumb img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    transition: all 0.5s ease;
+}
+
+.custom-product-card:hover .product-tumb img {
+    transform: scale(1.1);
+}
+
+.custom-product-card .product-details {
+    padding: 25px;
+}
+
+.custom-product-card .product-catagory {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #ccc;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.custom-product-card .product-details h4 a {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    color: #363636;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+}
+
+.custom-product-card .product-details h4 a:hover {
+    color: #fbb72c;
+}
+
+.custom-product-card .product-details p {
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 20px;
+    color: #999;
+}
+
+.custom-product-card .product-bottom-details {
+    overflow: hidden;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.custom-product-card .product-price {
+    font-size: 20px;
+    color: #fbb72c;
+    font-weight: 600;
+}
+
+.custom-product-card .product-price small {
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: line-through;
+    display: inline-block;
+    margin-right: 10px;
+    color: #fbb72c;
+    opacity: 0.6;
+}
+
+.custom-product-card .product-links {
+    text-align: right;
+    display: flex;
+    gap: 15px;
+}
+
+.custom-product-card .product-links a,
+.custom-product-card .product-links button {
+    display: inline-block;
+    color: #e1e1e1;
+    transition: 0.3s;
+    font-size: 20px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.custom-product-card .product-links a:hover,
+.custom-product-card .product-links button:hover {
+    color: #fbb72c;
+}
+
+/* Ensure consistent look even in dark mode if desired, or let it adapt */
+.dark-mode .custom-product-card {
+    background: #222;
+    border-color: #333;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.dark-mode .custom-product-card .product-tumb {
+    background: #2a2a2a;
+}
+.dark-mode .custom-product-card .product-details h4 a {
+    color: #eee;
+}
+.dark-mode .custom-product-card .product-bottom-details {
+    border-top-color: #333;
+}
+
+
+/* Fix width constraint for Swiper compatibility */
+.swiper-slide .custom-product-card {
+    width: 100%;
+    margin: 0; /* Remove 50px auto margin for swiper */
+}

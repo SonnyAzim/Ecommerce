@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order History | Minimal{% endblock %}
+
+{% block content %}
+    <section style="padding: 100px 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 250px 1fr; gap: 6rem; align-items: start;">
+                
+                <!-- Sidebar -->
+                <aside>
+                    <div style="margin-bottom: 3rem; display: flex; align-items: center; gap: 1rem;">
+                        {% if user_profile.profile_image %}
+                        <img src="{{ user_profile.profile_image.url }}" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                        {% else %}
+                        <div style="width: 50px; height: 50px; background: var(--border-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                            {{ user.username|slice:":1"|upper }}
+                        </div>
+                        {% endif %}
+                        <div>
+                            <h4 style="font-size: 1rem;">{{ user.username }}</h4>
+                        </div>
+                    </div>
+                    <ul style="list-style: none; line-height: 2.5; font-size: 0.9rem;">
+                        <li><a href="{% url 'accounts:profile' %}" style="color: var(--text-secondary);">Account Info</a></li>
+                        <li><a href="{% url 'accounts:order_history' %}" style="font-weight: 700; color: var(--text-primary);">Orders</a></li>
+                        <li><a href="{% url 'accounts:wishlist' %}" style="color: var(--text-secondary);">Wishlist</a></li>
+                    </ul>
+                </aside>
+
+                <!-- Content -->
+                <div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 3rem;">Your Orders.</h2>
+                    
+                    {% if orders %}
+                    <div style="display: grid; gap: 1.5rem;">
+                        {% for order in orders %}
+                        <div style="border: 1px solid var(--border-color); border-radius: 8px; padding: 2rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                                <div>
+                                    <h4 style="font-size: 1.1rem; margin-bottom: 0.2rem;">Order #{{ order.id }}</h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-secondary);">Placed on {{ order.created_at|date:"F d, Y" }}</p>
+                                </div>
+                                <span style="background: #eee; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500; text-transform: uppercase;">{{ order.status }}</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+                                <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                                    {{ order.items.count }} items &bull; Total: ${{ order.total_amount }}
+                                </div>
+                                <div style="display: flex; gap: 1rem;">
+                                    <a href="{% url 'accounts:download_invoice' order.id %}" style="font-size: 0.9rem; text-decoration: underline;">Download Invoice</a>
+                                    {% if not order.return_request %}
+                                    <a href="{% url 'customer_service:request_return' order.id %}" style="font-size: 0.9rem; text-decoration: underline;">Return Items</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div style="text-align: center; padding: 60px 0; background: var(--card-bg); border-radius: 8px;">
+                        <p style="color: var(--text-secondary);">You haven't placed any orders yet.</p>
+                        <a href="{% url 'products:shop' %}" style="display: inline-block; margin-top: 1rem; text-decoration: underline;">Start shopping</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

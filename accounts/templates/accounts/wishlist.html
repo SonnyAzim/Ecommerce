@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Wishlist | Minimal{% endblock %}
+
+{% block content %}
+    <section style="padding: 100px 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 250px 1fr; gap: 6rem; align-items: start;">
+                
+                <!-- Sidebar -->
+                <aside>
+                    <div style="margin-bottom: 3rem; display: flex; align-items: center; gap: 1rem;">
+                        {% if user_profile.profile_image %}
+                        <img src="{{ user_profile.profile_image.url }}" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                        {% else %}
+                        <div style="width: 50px; height: 50px; background: var(--border-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                            {{ user.username|slice:":1"|upper }}
+                        </div>
+                        {% endif %}
+                        <div>
+                            <h4 style="font-size: 1rem;">{{ user.username }}</h4>
+                        </div>
+                    </div>
+                    <ul style="list-style: none; line-height: 2.5; font-size: 0.9rem;">
+                        <li><a href="{% url 'accounts:profile' %}" style="color: var(--text-secondary);">Account Info</a></li>
+                        <li><a href="{% url 'accounts:order_history' %}" style="color: var(--text-secondary);">Orders</a></li>
+                        <li><a href="{% url 'accounts:wishlist' %}" style="font-weight: 700; color: var(--text-primary);">Wishlist</a></li>
+                    </ul>
+                </aside>
+
+                <!-- Content -->
+                <div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 3rem;">Your Wishlist.</h2>
+                    
+                    {% if products %}
+                    <div class="product-grid">
+                        {% for product in products %}
+                        <div class="product-card" style="position: relative;">
+                            <form action="{% url 'accounts:remove_from_wishlist' product.id %}" method="post" style="position: absolute; top: 1rem; right: 1rem; z-index: 2;">
+                                {% csrf_token %}
+                                <button type="submit" style="background: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center;">&times;</button>
+                            </form>
+                            <a href="{% url 'products:product_detail' product.slug %}">
+                                <div class="product-image">
+                                    {% if product.images.all %}
+                                    <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}">
+                                    {% else %}
+                                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000&auto=format&fit=crop" alt="{{ product.name }}">
+                                    {% endif %}
+                                </div>
+                            </a>
+                            <div class="product-info">
+                                <a href="{% url 'products:product_detail' product.slug %}"><h3>{{ product.name }}</h3></a>
+                                <p class="product-price">${{ product.price }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div style="text-align: center; padding: 60px 0; background: var(--card-bg); border-radius: 8px;">
+                        <p style="color: var(--text-secondary);">Your wishlist is empty.</p>
+                        <a href="{% url 'products:shop' %}" style="display: inline-block; margin-top: 1rem; text-decoration: underline;">Discover products</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
